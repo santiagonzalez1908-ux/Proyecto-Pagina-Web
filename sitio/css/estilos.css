@@ -82,15 +82,6 @@ button, summary, .boton, .boton-whatsapp { -webkit-tap-highlight-color: transpar
 .flotante.oculto { visibility: hidden; }
 @media (prefers-reduced-motion: reduce) { .pieza img { animation: none; } }
 
-.opciones { display: flex; flex-wrap: wrap; gap: .6rem; margin-block: 1.5rem; }
-.opciones button { font: inherit; cursor: pointer; border: 1px solid var(--plata); background: var(--blanco); color: var(--azul); border-radius: 999px; padding: .55rem 1.2rem; transition: background-color 200ms ease, color 200ms ease, scale 140ms var(--ease-out); }
-.opciones button[aria-pressed="true"] { background: var(--azul); border-color: var(--azul); color: var(--blanco); }
-.panel { display: grid; gap: 2rem; align-items: center; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
-.panel[data-panel] { transition: opacity 250ms var(--ease-out), translate 250ms var(--ease-out); }
-@starting-style { .panel[data-panel] { opacity: 0; translate: 0 8px; } }
-.panel .foto { border-radius: 16px; aspect-ratio: 3 / 2; object-fit: cover; width: 100%; }
-.panel p { margin-bottom: 1rem; }
-.taza { width: min(100%, 320px); margin-inline: auto; }
 @keyframes entrar { from { opacity: 0; transform: translateY(14px); } }
 
 button:active, .boton:active, .boton-whatsapp:active { scale: 0.97; }
@@ -103,9 +94,6 @@ details > :not(summary) { margin-top: .75rem; }
 details::details-content { height: 0; overflow: clip; opacity: 0; transition: height 250ms var(--ease-out), opacity 250ms var(--ease-out), content-visibility 250ms allow-discrete; }
 details[open]::details-content { height: auto; opacity: 1; }
 .pendiente { display: inline-block; font-size: .85rem; border: 1px dashed var(--plata); border-radius: 6px; padding: .15rem .6rem; }
-.marcas { display: flex; flex-wrap: wrap; gap: 1rem; list-style: none; }
-.marcas img { height: 180px; width: auto; margin: 0 auto .75rem; }
-.marcas li { flex: 1 1 200px; text-align: center; border: 1px solid #e6e6ea; border-radius: 14px; padding: 1.5rem; font-family: var(--titulo); font-size: 1.3rem; color: var(--azul); background: var(--blanco); }
 
 @media (max-width: 1080px) {
   .cabecera nav { width: 100%; flex-wrap: wrap; gap: .2rem 1rem; }
@@ -178,3 +166,33 @@ details[open]::details-content { height: auto; opacity: 1; }
 .lineas li { background: var(--blanco); border: 1px solid #e6e6ea; color: var(--azul); }
 .lineas p { color: var(--gris); overflow-wrap: anywhere; }
 .lineas a { color: var(--azul); font-weight: 600; }
+
+/* Las palabras gigantes van por delante de los granos; las máquinas, delante de todo. */
+[data-capa="sombra"], [data-capa="fruta"], [data-capa="esquina"] { z-index: 1; }
+[data-capa="palabra"] { z-index: 2; }
+[data-capa="botella"] { z-index: 3; }
+
+/* Collage de bebidas */
+.collage { display: grid; gap: 14px; margin-top: 2rem; grid-template-columns: 1fr 1fr; grid-auto-rows: 170px; grid-template-areas: "neg cap" "neg lat" "esp cho" "esp van" "aro aro" "equ equ"; }
+.collage figure { position: relative; margin: 0; min-width: 0; min-height: 0; overflow: hidden; border: 6px solid var(--blanco); border-radius: 12px; background: var(--blanco); box-shadow: 0 14px 30px -18px rgb(10 26 92 / .6); rotate: -1deg; transition: rotate 220ms var(--ease-out), scale 220ms var(--ease-out); }
+.collage figure:nth-child(even) { rotate: 1.2deg; }
+@media (hover: hover) and (pointer: fine) { .collage figure:hover { rotate: 0deg; scale: 1.03; z-index: 1; } }
+.collage img { width: 100%; height: 100%; object-fit: cover; }
+.collage .taza-suelta { background: var(--azul); }
+.collage .capu { background: var(--plata); }
+.collage .taza-suelta img, .collage .producto img { object-fit: contain; padding: 10px; box-sizing: border-box; }
+.collage figcaption { position: absolute; left: 8px; bottom: 8px; max-width: calc(100% - 16px); background: var(--blanco); color: var(--azul); border-radius: 999px; padding: .25rem .8rem; font: 600 .9rem Poppins, system-ui, sans-serif; }
+.negro { grid-area: neg; } .capu { grid-area: cap; } .latte { grid-area: lat; } .espresso { grid-area: esp; } .choco { grid-area: cho; } .vaini { grid-area: van; } .arom { grid-area: aro; } .equipo { grid-area: equ; }
+@media (min-width: 800px) {
+  .collage { grid-template-columns: repeat(4, 1fr); grid-auto-rows: 230px; grid-template-areas: "neg cap cap esp" "neg lat cho esp" "equ equ van aro"; }
+}
+
+/* Proveedores */
+.marcas { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 1rem; list-style: none; padding: 0; }
+.marcas li { display: flex; flex-direction: column; justify-content: center; gap: .75rem; min-height: 120px; text-align: center; border: 1px solid #e6e6ea; border-radius: 14px; padding: 1.25rem; background: var(--blanco); }
+.marcas .fotos { display: flex; justify-content: center; gap: .5rem; height: 180px; }
+.marcas .fotos img { height: 100%; width: auto; min-width: 0; object-fit: contain; }
+.marcas h3 { font-family: Poppins, system-ui, sans-serif; font-weight: 600; font-size: 1.15rem; }
+.marcas p { color: var(--gris); font-size: .9rem; }
+.seccion h2 { font-family: Poppins, system-ui, sans-serif; font-weight: 700; }
+#proveedores .pendiente { display: inline-block; margin-top: 1rem; }

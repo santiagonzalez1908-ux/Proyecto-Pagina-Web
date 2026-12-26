@@ -80,3 +80,5 @@ El usuario pidió adaptar a la máquina de café un encargo detallado de portada
 **Ajuste:** el usuario retiró las secciones «Quiénes somos», «Máquinas» y «Modalidades». Orden vigente: portada, frase, planes, bebidas, proveedores, servicio.
 
 **Ajuste:** se añadieron «Pagos» (datáfono, sin contacto, QR, tarjeta corporativa; por confirmar cuáles acepta Leinco) y, al final, «Contacto» (formulario que abre WhatsApp y líneas de atención). Los datos van en sitio/js/config.js. Orden vigente: portada, frase, planes, pagos, bebidas, proveedores, servicio, contacto.
+
+**Ajuste:** en la portada las palabras gigantes van por delante de los granos y ningún grano cruza los textos. La sección «Bebidas» es un collage de fotos (reemplaza el selector). Proveedores: Café Quindío, Juan Valdez, Soca, Nescafé, Colcafé Cappuccino, Corona, base láctea BEC y aromáticas Hindú.

@@ -15,12 +15,10 @@ test('una sola página, con las secciones en orden y el menú apuntando a ellas'
   } finally { await cerrar(); }
 });
 
-test('ir a otra sección no cambia la bebida elegida y marca el menú', async () => {
+test('ir a otra sección marca el menú', async () => {
   const { page, cerrar } = await abrir('index.html', { reducedMotion: 'reduce' });
   try {
-    await page.click('[data-opcion="latte"]');
     await page.click('.cabecera nav a[href="#servicio"]');
-    assert.ok(await page.locator('[data-panel="latte"]').isVisible());
     await page.waitForFunction(() => document.querySelector('.cabecera nav a[aria-current]')?.getAttribute('href') === '#servicio', null, { timeout: 3000 });
   } finally { await cerrar(); }
 });

@@ -133,3 +133,29 @@ test('los títulos gigantes no pasan del 60 % del ancho en computador', async ()
     for (const ancho of anchos) assert.ok(ancho <= 1440 * 0.6, `${anchos}`);
   } finally { await cerrar(); }
 });
+
+test('ningún granito de café tapa los textos de la portada', async () => {
+  for (const [width, height] of [[1440, 900], [1024, 700], [390, 844], [360, 640]]) {
+    const { page, cerrar } = await abrir('index.html', { viewport: { width, height }, reducedMotion: 'reduce' });
+    try {
+      await page.evaluate(() => document.fonts.ready);
+      for (let n = 1; n <= 3; n++) {
+        await page.click(`.pestanas button:nth-of-type(${n})`);
+        const choques = await page.evaluate(() => {
+          const caja = (e) => e.getBoundingClientRect();
+          const textos = [...document.querySelectorAll('.pestanas button, .portada h1, .portada .bajada, .portada .cotizar')];
+          const granos = [...document.querySelectorAll('.diapositiva.activa .pieza img')].filter((i) => /grano/.test(i.getAttribute('src')));
+          const M = 10; // margen para el vaivén de la flotación
+          return granos.flatMap((g) => textos.filter((t) => {
+            const a = caja(g), b = caja(t);
+            return a.left - M < b.right && a.right + M > b.left && a.top - M < b.bottom && a.bottom + M > b.top;
+          }).map((t) => `${g.getAttribute('src')} sobre «${t.textContent.trim()}»`));
+        });
+        assert.deepStrictEqual(choques, [], `${width}x${height}, diapositiva ${n}`);
+        // La palabra gigante se pinta por delante de todos los granos.
+        const [palabra, ...capas] = await page.locator('.diapositiva.activa').evaluate((d) => ['palabra', 'fruta', 'esquina'].map((c) => Number(getComputedStyle(d.querySelector(`[data-capa="${c}"]`)).zIndex)));
+        for (const z of capas) assert.ok(palabra > z, `${palabra} > ${z}`);
+      }
+    } finally { await cerrar(); }
+  }
+});

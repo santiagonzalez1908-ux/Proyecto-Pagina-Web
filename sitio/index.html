@@ -117,33 +117,34 @@
     </section>
 
     <section id="bebidas" class="seccion gris">
-      <div class="contenedor" data-selector>
-        <h2>Bebidas</h2>
-        <p>Toque una bebida, como en la pantalla de la máquina.</p>
-        <div class="opciones">
-          <button type="button" data-opcion="espresso">Espresso</button>
-          <button type="button" data-opcion="americano">Americano</button>
-          <button type="button" data-opcion="capuchino">Capuchino</button>
-          <button type="button" data-opcion="latte">Café latte</button>
-          <button type="button" data-opcion="chocolate">Chocolate</button>
-          <button type="button" data-opcion="cortado">Cortado</button>
-          <button type="button" data-opcion="agua">Agua caliente</button>
+      <div class="contenedor">
+        <h2>Bebidas para cada momento del día</h2>
+        <div class="collage">
+          <figure class="negro taza-suelta"><img src="img/collage/taza-negra.webp" alt="Taza de café negro" loading="lazy"><figcaption>Café negro</figcaption></figure>
+          <figure class="capu taza-suelta"><img src="img/collage/taza-latte.webp" alt="Taza de capuchino con figura en la espuma" loading="lazy"><figcaption>Capuchino</figcaption></figure>
+          <figure class="latte"><img src="img/collage/latte.webp" alt="Latte sirviéndose en la máquina" loading="lazy"><figcaption>Latte</figcaption></figure>
+          <figure class="espresso"><img src="img/collage/espresso.webp" alt="Hombre disfrutando un café en la oficina" loading="lazy"><figcaption>Espresso</figcaption></figure>
+          <figure class="choco producto"><img src="img/productos/corona.webp" alt="Bolsa de chocolate Corona para vending" loading="lazy"><figcaption>Chocolate</figcaption></figure>
+          <figure class="vaini producto"><img src="img/productos/colcafe-caramelo.webp" alt="Caja de Colcafé Cappuccino caramelo" loading="lazy"><figcaption>Vainilla y caramelo</figcaption></figure>
+          <figure class="arom"><img src="img/collage/aromaticas.webp" alt="Aromáticas Hindú surtidas" loading="lazy"><figcaption>Aromáticas</figcaption></figure>
+          <figure class="equipo"><img src="img/collage/equipo.webp" alt="Equipo de oficina tomando café junto a la Zensia" loading="lazy"><figcaption>Para todo el equipo</figcaption></figure>
         </div>
-        <article class="panel" data-panel="espresso"><img class="taza" src="img/bebidas/espresso.svg" alt="Ilustración de espresso"><div><h3>Espresso</h3><p>Corto e intenso, para empezar la reunión.</p></div></article>
-        <article class="panel" data-panel="americano"><img class="taza" src="img/bebidas/americano.svg" alt="Ilustración de americano"><div><h3>Americano</h3><p>Café largo y suave para acompañar toda la mañana.</p></div></article>
-        <article class="panel" data-panel="capuchino"><img class="taza" src="img/bebidas/capuchino.svg" alt="Ilustración de capuchino"><div><h3>Capuchino</h3><p>Café con leche y una capa generosa de espuma.</p></div></article>
-        <article class="panel" data-panel="latte"><img class="taza" src="img/bebidas/latte.svg" alt="Ilustración de café latte"><div><h3>Café latte</h3><p>Más leche y un sabor suave.</p></div></article>
-        <article class="panel" data-panel="chocolate"><img class="taza" src="img/bebidas/chocolate.svg" alt="Ilustración de chocolate"><div><h3>Chocolate</h3><p>Caliente y cremoso, para quien prefiere algo dulce.</p></div></article>
-        <article class="panel" data-panel="cortado"><img class="taza" src="img/bebidas/cortado.svg" alt="Ilustración de cortado"><div><h3>Cortado</h3><p>Espresso con un toque de leche.</p></div></article>
-        <article class="panel" data-panel="agua"><img class="taza" src="img/bebidas/agua.svg" alt="Ilustración de agua caliente"><div><h3>Agua caliente</h3><p>Para aromáticas e infusiones.</p></div></article>
-        <p><span class="pendiente">Lista de bebidas por confirmar</span></p>
       </div>
     </section>
     <section id="proveedores" class="seccion">
       <div class="contenedor">
         <h2>Nuestros proveedores</h2>
-        <ul class="marcas"><li><img src="img/productos/cafe-quindio.webp" alt="" loading="lazy">Café Quindío</li><li><img src="img/productos/juan-valdez.webp" alt="" loading="lazy">Juan Valdez</li><li>Soca</li></ul>
-        <p><span class="pendiente">Imágenes de insumos y otras marcas pendientes</span></p>
+        <ul class="marcas">
+          <li><div class="fotos"><img src="img/productos/cafe-quindio.webp" alt="" loading="lazy"></div><h3>Café Quindío</h3></li>
+          <li><div class="fotos"><img src="img/productos/juan-valdez.webp" alt="" loading="lazy"></div><h3>Juan Valdez</h3></li>
+          <li><h3>Soca</h3></li>
+          <li><h3>Nescafé</h3></li>
+          <li><div class="fotos"><img src="img/productos/colcafe-caramelo.webp" alt="" loading="lazy"><img src="img/productos/colcafe-clasico.webp" alt="" loading="lazy"></div><h3>Colcafé Cappuccino</h3><p>Vainilla y caramelo</p></li>
+          <li><div class="fotos"><img src="img/productos/corona.webp" alt="" loading="lazy"></div><h3>Corona</h3><p>Chocolate para vending</p></li>
+          <li><h3>Base láctea BEC</h3></li>
+          <li><div class="fotos"><img src="img/productos/hindu.webp" alt="" loading="lazy"></div><h3>Aromáticas Hindú</h3></li>
+        </ul>
+        <p><span class="pendiente">Fotos de Soca, Nescafé y base láctea BEC pendientes</span></p>
       </div>
     </section>
     <section id="servicio" class="seccion gris">
@@ -195,6 +196,5 @@
   <script src="js/config.js"></script>
   <script src="js/comun.js"></script>
   <script src="js/portada.js"></script>
-  <script src="js/selector.js"></script>
 </body>
 </html>
