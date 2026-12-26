@@ -147,3 +147,34 @@ details[open]::details-content { height: auto; opacity: 1; }
 .plan.destacado h3 { color: var(--blanco); }
 .plan.destacado .boton-whatsapp { background: var(--blanco); color: var(--azul); }
 .insignia { position: absolute; top: -.8rem; right: 1.25rem; background: var(--plata); color: var(--azul); border-radius: 999px; padding: .2rem .8rem; font-size: .75rem; font-weight: 700; text-transform: uppercase; }
+
+/* Medios de pago */
+.pagos { background: var(--azul); color: var(--blanco); padding-block: clamp(3rem, 8vw, 6rem); }
+.pagos h2, .contacto h2 { font-family: Poppins, system-ui, sans-serif; font-weight: 700; font-size: clamp(1.9rem, 3.8vw, 3rem); margin-block: .75rem 1rem; text-wrap: balance; }
+.pagos h2, .pagos h3 { color: var(--blanco); }
+.pagos .antetitulo, .pagos .entrada { color: var(--plata); }
+.pagos-rejilla { display: grid; gap: 2.5rem; align-items: center; }
+.pagos img { width: 100%; height: auto; border-radius: 20px; }
+.medios, .lineas { list-style: none; padding: 0; display: grid; gap: .8rem; }
+.medios li, .lineas li { display: flex; gap: 1rem; align-items: center; padding: 1rem 1.2rem; border-radius: 14px; }
+.medios li { border: 1px solid rgb(255 255 255 / .22); }
+.medios h3, .lineas h3 { font-family: Poppins, system-ui, sans-serif; font-weight: 600; font-size: 1.02rem; }
+.medios p { color: var(--plata); font-size: .95rem; }
+.medios svg, .lineas svg { flex: none; width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+@media (min-width: 900px) {
+  .pagos .contenedor { width: min(1360px, 100% - 3rem); max-width: none; }
+  .pagos-rejilla { grid-template-columns: 1fr 1.15fr; gap: 3.5rem; }
+}
+
+/* Contacto */
+.contacto { background: var(--fondo); }
+.contacto-rejilla { display: grid; gap: 1.5rem; margin-top: 1rem; align-items: stretch; }
+@media (min-width: 800px) { .contacto-rejilla { grid-template-columns: 1.1fr 1fr; } }
+.formulario { display: grid; gap: 1rem; background: var(--blanco); border: 1px solid #e6e6ea; border-radius: 18px; padding: 1.75rem; }
+.formulario label { display: grid; gap: .35rem; font-weight: 600; font-size: .9rem; color: var(--azul); }
+.formulario :is(input, select, textarea) { font: inherit; font-weight: 400; font-size: 1rem; width: 100%; box-sizing: border-box; border: 1px solid var(--plata); border-radius: 10px; padding: .65rem .8rem; background: var(--blanco); color: var(--gris); }
+.formulario button { border: 0; font: inherit; font-weight: 600; cursor: pointer; justify-self: start; }
+.lineas { align-content: stretch; grid-auto-rows: 1fr; margin: 0; }
+.lineas li { background: var(--blanco); border: 1px solid #e6e6ea; color: var(--azul); }
+.lineas p { color: var(--gris); overflow-wrap: anywhere; }
+.lineas a { color: var(--azul); font-weight: 600; }

@@ -3,7 +3,7 @@ const assert = require('node:assert');
 const fs = require('node:fs');
 const { abrir, SITIO } = require('./ayuda');
 
-const SECCIONES = ['inicio', 'frase', 'planes', 'bebidas', 'proveedores', 'servicio'];
+const SECCIONES = ['inicio', 'frase', 'planes', 'pagos', 'bebidas', 'proveedores', 'servicio', 'contacto'];
 
 test('una sola página, con las secciones en orden y el menú apuntando a ellas', async () => {
   assert.deepStrictEqual(fs.readdirSync(SITIO).filter((f) => f.endsWith('.html')), ['index.html']);

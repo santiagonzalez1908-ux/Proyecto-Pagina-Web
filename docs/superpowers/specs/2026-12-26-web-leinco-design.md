@@ -78,3 +78,5 @@ El usuario pidió adaptar a la máquina de café un encargo detallado de portada
 **Aprobada la portada.** Debajo se añadieron, a pedido del usuario: la frase principal («Dale a tu equipo y tus clientes el café que se merecen, sin disparar tu presupuesto.») con foto de oficina, y la sección de planes (Alquiler, Edificios, Corporativo). Por confirmar: si los planes reemplazan a «Modalidades».
 
 **Ajuste:** el usuario retiró las secciones «Quiénes somos», «Máquinas» y «Modalidades». Orden vigente: portada, frase, planes, bebidas, proveedores, servicio.
+
+**Ajuste:** se añadieron «Pagos» (datáfono, sin contacto, QR, tarjeta corporativa; por confirmar cuáles acepta Leinco) y, al final, «Contacto» (formulario que abre WhatsApp y líneas de atención). Los datos van en sitio/js/config.js. Orden vigente: portada, frase, planes, pagos, bebidas, proveedores, servicio, contacto.

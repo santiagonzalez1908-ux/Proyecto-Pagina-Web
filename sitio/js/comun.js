@@ -43,6 +43,34 @@ if (typeof document !== 'undefined') {
     });
   }
 
+  const avisar = (texto) => {
+    const aviso = document.querySelector('.aviso');
+    aviso.textContent = texto;
+    aviso.hidden = false;
+    setTimeout(() => { aviso.hidden = true; }, 3000);
+  };
+
+  // Datos de contacto escritos en config.js; correo y teléfono quedan como enlaces.
+  document.querySelectorAll('[data-dato]').forEach((campo) => {
+    const valor = window.LEINCO?.[campo.dataset.dato];
+    if (!valor) return;
+    const href = { correo: `mailto:${valor}`, telefono: `tel:${String(valor).replace(/[^\d+]/g, '')}`, whatsapp: enlaceWhatsApp(valor, window.LEINCO.mensaje) }[campo.dataset.dato];
+    if (!href) { campo.textContent = valor; return; }
+    const enlace = document.createElement('a');
+    enlace.href = href;
+    enlace.textContent = valor;
+    campo.replaceChildren(enlace);
+  });
+
+  document.querySelector('.formulario')?.addEventListener('submit', (evento) => {
+    evento.preventDefault();
+    const { nombre, empresa, interes, detalle } = Object.fromEntries(new FormData(evento.target));
+    const texto = `Hola, soy ${nombre} de ${empresa}. Me interesa: ${interes}.${detalle ? ` ${detalle}` : ''}`;
+    const url = enlaceWhatsApp(window.LEINCO?.whatsapp, texto);
+    if (url) window.open(url, '_blank', 'noopener');
+    else avisar('Número pendiente');
+  });
+
   document.querySelectorAll('.boton-whatsapp').forEach((boton) => {
     // Un botón puede llevar su propio mensaje (data-mensaje).
     const enlace = enlaceWhatsApp(window.LEINCO?.whatsapp, boton.dataset.mensaje || window.LEINCO?.mensaje);
@@ -54,10 +82,7 @@ if (typeof document !== 'undefined') {
     }
     boton.addEventListener('click', (evento) => {
       evento.preventDefault();
-      const aviso = document.querySelector('.aviso');
-      aviso.textContent = 'Número pendiente';
-      aviso.hidden = false;
-      setTimeout(() => { aviso.hidden = true; }, 3000);
+      avisar('Número pendiente');
     });
   });
 

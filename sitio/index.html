@@ -15,9 +15,11 @@
       <nav aria-label="Principal">
         <a href="#inicio">Inicio</a>
         <a href="#planes">Planes</a>
+        <a href="#pagos">Pagos</a>
         <a href="#bebidas">Bebidas</a>
         <a href="#proveedores">Proveedores</a>
         <a href="#servicio">Servicio</a>
+        <a href="#contacto">Contacto</a>
       </nav>
       <a class="boton-whatsapp" data-evento="whatsapp" href="#">WhatsApp</a>
     </div>
@@ -97,6 +99,23 @@
       </div>
     </section>
 
+    <section id="pagos" class="pagos">
+      <div class="contenedor pagos-rejilla">
+        <div>
+          <p class="antetitulo">Medios de pago</p>
+          <h2>Tu equipo paga como prefiera</h2>
+          <p class="entrada">Sin monedas ni esperas: datáfono y pagos digitales para el ritmo de una empresa.</p>
+          <ul class="medios">
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z M3 10h18 M6 15h4"/></svg><div><h3>Datáfono para tarjetas</h3><p>Débito y crédito, directamente en la máquina.</p></div></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8a6 6 0 0 1 0 8 M11 5a11 11 0 0 1 0 14 M15 3a15 15 0 0 1 0 18"/></svg><div><h3>Pago sin contacto</h3><p>Acercando la tarjeta, el celular o el reloj.</p></div></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4z M14 4h6v6h-6z M4 14h6v6H4z M14 14h3v3h-3z M20 14v6h-6"/></svg><div><h3>QR: Nequi y Daviplata</h3><p>Escanear, pagar y servirse.</p></div></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4z M9 11a2 2 0 1 0 0-4 2 2 0 0 0 0 4z M6 16c0-4 6-4 6 0 M15 9h3 M15 13h3"/></svg><div><h3>Tarjeta o llave corporativa</h3><p>Para que la empresa subsidie el café de su equipo.</p></div></li>
+          </ul>
+        </div>
+        <img src="img/pagos/datafono.webp" alt="Persona pagando con tarjeta sin contacto en una máquina Vitro S1 con datáfono" width="1536" height="1024" loading="lazy">
+      </div>
+    </section>
+
     <section id="bebidas" class="seccion gris">
       <div class="contenedor" data-selector>
         <h2>Bebidas</h2>
@@ -138,6 +157,30 @@
           <details><summary>4. Soporte</summary><p><span class="pendiente">Descripción pendiente</span></p></details>
         </div>
         <img class="foto" src="img/portada/reunion-vitro-s1.webp" alt="Reunión con café">
+      </div>
+    </section>
+    <section id="contacto" class="seccion contacto">
+      <div class="contenedor">
+        <p class="antetitulo">Contacto</p>
+        <h2>Hablemos del café de tu empresa</h2>
+        <p class="entrada">Cuéntanos qué necesitas y continuamos la conversación por WhatsApp.</p>
+        <div class="contacto-rejilla">
+          <form class="formulario">
+            <label>Nombre <input name="nombre" autocomplete="name" required></label>
+            <label>Empresa <input name="empresa" autocomplete="organization" required></label>
+            <label>Me interesa
+              <select name="interes"><option>Alquiler</option><option>Edificios</option><option>Corporativo</option><option>Insumos</option></select>
+            </label>
+            <label>Mensaje (opcional) <textarea name="detalle" rows="3"></textarea></label>
+            <button class="boton" type="submit">Enviar por WhatsApp</button>
+          </form>
+          <ul class="lineas">
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><div><h3>WhatsApp comercial</h3><p data-dato="whatsapp">Pendiente</p></div></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h4l2 5-3 2c1 2 3 4 5 5l2-3 5 2v4c0 2-2 3-4 3C10 20 4 14 3 7c0-2 1-4 3-4z"/></svg><div><h3>Teléfono</h3><p data-dato="telefono">Pendiente</p></div></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z M3 7l9 7 9-7"/></svg><div><h3>Correo</h3><p data-dato="correo">Pendiente</p></div></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z M12 7v5l4 2"/></svg><div><h3>Horario de atención</h3><p data-dato="horario">Pendiente</p></div></li>
+          </ul>
+        </div>
       </div>
     </section>
   </main>
