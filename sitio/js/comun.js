@@ -14,6 +14,20 @@ if (typeof document !== 'undefined') {
     menu.setAttribute('aria-expanded', abierto);
   });
 
+  const enlaces = [...document.querySelectorAll('.cabecera nav a')];
+  enlaces.forEach((a) => a.addEventListener('click', () => {
+    document.querySelector('.cabecera').classList.remove('abierta');
+    menu.setAttribute('aria-expanded', false);
+  }));
+  // Marca en el menú la sección que cruza el centro de la pantalla.
+  const vigia = new IntersectionObserver((entradas) => {
+    entradas.filter((e) => e.isIntersecting).forEach((e) => enlaces.forEach((a) => {
+      if (a.hash === '#' + e.target.id) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    }));
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  document.querySelectorAll('main > section').forEach((s) => vigia.observe(s));
+
   const enlace = enlaceWhatsApp(window.LEINCO?.whatsapp, window.LEINCO?.mensaje);
   document.querySelectorAll('.boton-whatsapp').forEach((boton) => {
     if (enlace) {

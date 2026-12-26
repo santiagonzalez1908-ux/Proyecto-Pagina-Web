@@ -2,6 +2,8 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
+> **Nota:** el plan se ejecutó con seis páginas; después se unieron en `sitio/index.html` por pedido del usuario (ver el diseño).
+
 **Goal:** Sitio corporativo de seis páginas que lleve a las empresas a escribir por WhatsApp.
 
 **Architecture:** HTML estático en `sitio/`, autocontenido para publicarse tal cual. CSS y JavaScript compartidos; la cabecera y el pie van escritos en cada página y una prueba vigila que no difieran.

@@ -10,21 +10,22 @@
 <body>
   <header class="cabecera">
     <div class="contenedor">
-      <a class="marca" href="index.html"><img src="img/logo.webp" alt="Leinco Colombia"></a>
+      <a class="marca" href="#inicio"><img src="img/logo.webp" alt="Leinco Colombia"></a>
       <button class="menu-boton" type="button" aria-expanded="false">Menú</button>
       <nav aria-label="Principal">
-        <a href="index.html" aria-current="page">Inicio</a>
-        <a href="nosotros.html">Quiénes somos</a>
-        <a href="maquinas.html">Máquinas</a>
-        <a href="modalidades.html">Modalidades</a>
-        <a href="bebidas.html">Bebidas e insumos</a>
-        <a href="servicio.html">Servicio</a>
+        <a href="#inicio">Inicio</a>
+        <a href="#nosotros">Quiénes somos</a>
+        <a href="#maquinas">Máquinas</a>
+        <a href="#modalidades">Modalidades</a>
+        <a href="#bebidas">Bebidas</a>
+        <a href="#proveedores">Proveedores</a>
+        <a href="#servicio">Servicio</a>
       </nav>
       <a class="boton-whatsapp" data-evento="whatsapp" href="#">WhatsApp</a>
     </div>
   </header>
   <main>
-    <section class="carrusel" aria-label="Imágenes destacadas">
+    <section id="inicio" class="carrusel" aria-label="Imágenes destacadas">
       <img class="diapositiva activa" src="img/portada/reunion-vitro-s1.webp" alt="Equipo en reunión tomando café junto a una Vitro S1">
       <img class="diapositiva" src="img/portada/equipo-zensia.webp" alt="Compañeros compartiendo café junto a una máquina Zensia">
       <img class="diapositiva" src="img/portada/coworking-vitro-s1.webp" alt="Personas conversando con café en una oficina abierta">
@@ -33,23 +34,121 @@
       <div class="velo"><div class="contenedor">
         <h1>El café de su oficina también habla de su empresa</h1>
         <p>Máquinas e insumos para que su equipo y sus visitas tomen un buen café.</p>
-        <a class="boton" href="maquinas.html">Ver las máquinas</a>
+        <a class="boton" href="#maquinas">Ver las máquinas</a>
       </div></div>
       <button class="flecha anterior" type="button" aria-label="Imagen anterior">‹</button>
       <button class="flecha posterior" type="button" aria-label="Imagen siguiente">›</button>
       <button class="flecha pausa" type="button" aria-label="Pausar imágenes">❚❚</button>
       <div class="puntos"></div>
     </section>
-    <section class="seccion gris">
-      <div class="contenedor">
-        <h2>Descubra Leinco</h2>
-        <div class="rejilla cinco">
-        <a class="tarjeta" href="nosotros.html"><img src="img/portada/persona-disfrutando-vitro-s1.webp" alt="" loading="lazy"><div><h3>Quiénes somos</h3><p>Conozca la empresa detrás de cada taza.</p></div></a>
-        <a class="tarjeta" href="maquinas.html"><img src="img/maquinas/vitro-s1-marmol.webp" alt="" loading="lazy"><div><h3>Máquinas</h3><p>Conozca la Vitro S1 y la Zensia.</p></div></a>
-        <a class="tarjeta" href="modalidades.html"><img src="img/portada/coworking-vitro-s1.webp" alt="" loading="lazy"><div><h3>Modalidades</h3><p>Elija la forma de trabajar que se ajusta a su empresa.</p></div></a>
-        <a class="tarjeta" href="bebidas.html"><img src="img/maquinas/vitro-s1-cafeteria.webp" alt="" loading="lazy"><div><h3>Bebidas e insumos</h3><p>Del espresso al chocolate, con marcas reconocidas.</p></div></a>
-        <a class="tarjeta" href="servicio.html"><img src="img/maquinas/vitro-s1-oficina-madera.webp" alt="" loading="lazy"><div><h3>Servicio</h3><p>Conozca cómo lo acompaña Leinco.</p></div></a>
+    <section id="nosotros" class="seccion">
+      <div class="contenedor panel">
+        <div>
+          <h2>Quiénes somos</h2>
+          <p>Leinco Colombia lleva máquinas de café e insumos a las empresas.</p><br>
+          <details><summary>Qué hacemos</summary><p>Trabajamos con máquinas de café e insumos de marcas reconocidas para las oficinas.</p></details>
+          <details><summary>Para quién</summary><p>Para empresas que quieren mejorar el café de sus oficinas.</p></details>
+          <details><summary>Nuestra historia</summary><p><span class="pendiente">Texto pendiente</span></p></details>
         </div>
+        <img class="foto" src="img/portada/sala-estar-vitro-s1.webp" alt="Equipo conversando con café">
+      </div>
+    </section>
+    <section id="maquinas" class="seccion gris">
+      <div class="contenedor" data-selector>
+        <h2>Nuestras máquinas</h2>
+        <p>Elija una máquina para conocerla.</p>
+        <div class="opciones">
+          <button type="button" data-opcion="vitro-s1">Vitro S1</button>
+          <button type="button" data-opcion="zensia">Zensia</button>
+        </div>
+        <article class="panel" data-panel="vitro-s1">
+          <div>
+            <img class="foto" src="img/maquinas/vitro-s1-marmol.webp" alt="Vitro S1 sobre mesón de mármol">
+            <div class="miniaturas">
+              <button type="button" aria-pressed="true"><img src="img/maquinas/vitro-s1-marmol.webp" alt="Vitro S1 sobre mesón de mármol"></button>
+              <button type="button" aria-pressed="false"><img src="img/maquinas/vitro-s1-oficina-madera.webp" alt="Vitro S1 en oficina con madera"></button>
+              <button type="button" aria-pressed="false"><img src="img/maquinas/vitro-s1-oficina-abierta.webp" alt="Vitro S1 en oficina abierta"></button>
+              <button type="button" aria-pressed="false"><img src="img/maquinas/vitro-s1-cafeteria.webp" alt="Vitro S1 en cafetería de empresa"></button>
+              <button type="button" aria-pressed="false"><img src="img/maquinas/vitro-s1-ladrillo.webp" alt="Vitro S1 en espacio de ladrillo"></button>
+            </div>
+          </div>
+          <div>
+            <h3>Azkoyen Vitro S1</h3>
+            <p>Máquina de mesón con selección de bebidas en un toque.</p>
+            <p><span class="pendiente">Ficha técnica pendiente: capacidad, medidas y requisitos</span></p>
+            <p><a class="boton-whatsapp" data-evento="whatsapp" href="#">Preguntar por WhatsApp</a></p>
+          </div>
+        </article>
+        <article class="panel" data-panel="zensia">
+          <div>
+            <img class="foto" src="img/portada/equipo-zensia.webp" alt="Equipo tomando café junto a la Zensia">
+            <div class="miniaturas">
+              <button type="button" aria-pressed="true"><img src="img/portada/equipo-zensia.webp" alt="Equipo tomando café junto a la Zensia"></button>
+              <button type="button" aria-pressed="false"><img src="img/portada/persona-relajada-zensia.webp" alt="Persona disfrutando café con la Zensia al fondo"></button>
+            </div>
+          </div>
+          <div>
+            <h3>Azkoyen Zensia</h3>
+            <p>Máquina de piso con amplio menú de bebidas.</p>
+            <p><span class="pendiente">Ficha técnica pendiente: capacidad, medidas y requisitos</span></p>
+            <p><a class="boton-whatsapp" data-evento="whatsapp" href="#">Preguntar por WhatsApp</a></p>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section id="modalidades" class="seccion">
+      <div class="contenedor panel">
+        <div>
+          <h2>Modalidades</h2>
+          <p>Elija una para ver su detalle.</p><br>
+          <details><summary>Venta por bebidas</summary><p><span class="pendiente">Detalle pendiente</span></p><p><a class="boton-whatsapp" data-evento="whatsapp" href="#">Preguntar por WhatsApp</a></p></details>
+          <details><summary>Empresarial</summary><p><span class="pendiente">Detalle pendiente</span></p><p><a class="boton-whatsapp" data-evento="whatsapp" href="#">Preguntar por WhatsApp</a></p></details>
+          <details><summary>Venta al público</summary><p><span class="pendiente">Detalle pendiente</span></p><p><a class="boton-whatsapp" data-evento="whatsapp" href="#">Preguntar por WhatsApp</a></p></details>
+        </div>
+        <img class="foto" src="img/portada/coworking-vitro-s1.webp" alt="Personas tomando café en una oficina">
+      </div>
+    </section>
+    <section id="bebidas" class="seccion gris">
+      <div class="contenedor" data-selector>
+        <h2>Bebidas</h2>
+        <p>Toque una bebida, como en la pantalla de la máquina.</p>
+        <div class="opciones">
+          <button type="button" data-opcion="espresso">Espresso</button>
+          <button type="button" data-opcion="americano">Americano</button>
+          <button type="button" data-opcion="capuchino">Capuchino</button>
+          <button type="button" data-opcion="latte">Café latte</button>
+          <button type="button" data-opcion="chocolate">Chocolate</button>
+          <button type="button" data-opcion="cortado">Cortado</button>
+          <button type="button" data-opcion="agua">Agua caliente</button>
+        </div>
+        <article class="panel" data-panel="espresso"><img class="taza" src="img/bebidas/espresso.svg" alt="Ilustración de espresso"><div><h3>Espresso</h3><p>Corto e intenso, para empezar la reunión.</p></div></article>
+        <article class="panel" data-panel="americano"><img class="taza" src="img/bebidas/americano.svg" alt="Ilustración de americano"><div><h3>Americano</h3><p>Café largo y suave para acompañar toda la mañana.</p></div></article>
+        <article class="panel" data-panel="capuchino"><img class="taza" src="img/bebidas/capuchino.svg" alt="Ilustración de capuchino"><div><h3>Capuchino</h3><p>Café con leche y una capa generosa de espuma.</p></div></article>
+        <article class="panel" data-panel="latte"><img class="taza" src="img/bebidas/latte.svg" alt="Ilustración de café latte"><div><h3>Café latte</h3><p>Más leche y un sabor suave.</p></div></article>
+        <article class="panel" data-panel="chocolate"><img class="taza" src="img/bebidas/chocolate.svg" alt="Ilustración de chocolate"><div><h3>Chocolate</h3><p>Caliente y cremoso, para quien prefiere algo dulce.</p></div></article>
+        <article class="panel" data-panel="cortado"><img class="taza" src="img/bebidas/cortado.svg" alt="Ilustración de cortado"><div><h3>Cortado</h3><p>Espresso con un toque de leche.</p></div></article>
+        <article class="panel" data-panel="agua"><img class="taza" src="img/bebidas/agua.svg" alt="Ilustración de agua caliente"><div><h3>Agua caliente</h3><p>Para aromáticas e infusiones.</p></div></article>
+        <p><span class="pendiente">Lista de bebidas por confirmar</span></p>
+      </div>
+    </section>
+    <section id="proveedores" class="seccion">
+      <div class="contenedor">
+        <h2>Nuestros proveedores</h2>
+        <ul class="marcas"><li>Café Quindío</li><li>Juan Valdez</li><li>Soca</li></ul>
+        <p><span class="pendiente">Imágenes de insumos y otras marcas pendientes</span></p>
+      </div>
+    </section>
+    <section id="servicio" class="seccion gris">
+      <div class="contenedor panel">
+        <div>
+          <h2>Nuestro servicio</h2>
+          <p>Abra cada paso. <span class="pendiente">Pasos propuestos, por confirmar</span></p><br>
+          <details><summary>1. Asesoría</summary><p><span class="pendiente">Descripción pendiente</span></p></details>
+          <details><summary>2. Instalación</summary><p><span class="pendiente">Descripción pendiente</span></p></details>
+          <details><summary>3. Abastecimiento de insumos</summary><p><span class="pendiente">Descripción pendiente</span></p></details>
+          <details><summary>4. Soporte</summary><p><span class="pendiente">Descripción pendiente</span></p></details>
+        </div>
+        <img class="foto" src="img/portada/reunion-vitro-s1.webp" alt="Reunión con café">
       </div>
     </section>
   </main>
@@ -65,5 +164,6 @@
   <script src="js/config.js"></script>
   <script src="js/comun.js"></script>
   <script src="js/carrusel.js"></script>
+  <script src="js/selector.js"></script>
 </body>
 </html>

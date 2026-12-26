@@ -1,6 +1,6 @@
 # Diseño: web de Leinco Colombia
 
-Estado: pendiente de aprobación.
+Estado: aprobado. **Cambio del 2026-12-26:** tras ver la versión de varias páginas, el usuario pidió **una sola página de corrido** (enfoque A). El menú baja a cada sección, en este orden: inicio, quiénes somos, máquinas, modalidades, bebidas, proveedores y servicio. Lo que abajo se dice sobre varias páginas queda reemplazado; la interacción de cada sección se mantiene.
 
 ## Para qué
 Hacer visible a Leinco Colombia ante grandes empresas que quieren mejorar el café de sus oficinas, y lograr que escriban por WhatsApp.

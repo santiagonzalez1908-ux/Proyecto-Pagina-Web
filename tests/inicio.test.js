@@ -10,7 +10,7 @@ test('siguiente da la vuelta en ambos sentidos', () => {
   assert.strictEqual(siguiente(4, 1, 5), 0);
 });
 
-test('portada con la frase, flechas, puntos y cinco tarjetas', async () => {
+test('portada con la frase, flechas y puntos', async () => {
   const { page, cerrar } = await abrir('index.html');
   try {
     assert.strictEqual(await page.locator('h1').innerText(), 'El café de su oficina también habla de su empresa');
@@ -21,8 +21,6 @@ test('portada con la frase, flechas, puntos y cinco tarjetas', async () => {
     assert.strictEqual(await activa(page), 0);
     await page.locator('.puntos button').nth(3).click();
     assert.strictEqual(await activa(page), 3);
-    const destinos = await page.locator('a.tarjeta').evaluateAll((a) => a.map((e) => e.getAttribute('href')));
-    assert.deepStrictEqual(destinos, ['nosotros.html', 'maquinas.html', 'modalidades.html', 'bebidas.html', 'servicio.html']);
     assert.deepStrictEqual(page.errores, []);
   } finally { await cerrar(); }
 });

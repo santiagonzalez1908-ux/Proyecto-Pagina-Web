@@ -7,7 +7,11 @@ document.querySelectorAll('[data-selector]').forEach((selector) => {
     paneles.forEach((p) => { p.hidden = p.dataset.panel !== valido; });
   };
   opciones.forEach((o) => o.addEventListener('click', () => elegir(o.dataset.opcion)));
-  addEventListener('hashchange', () => elegir(location.hash.slice(1)));
+  // Un ancla de sección (#servicio) no debe cambiar lo que el visitante eligió.
+  addEventListener('hashchange', () => {
+    const id = location.hash.slice(1);
+    if (opciones.some((o) => o.dataset.opcion === id)) elegir(id);
+  });
   elegir(location.hash.slice(1));
 });
 

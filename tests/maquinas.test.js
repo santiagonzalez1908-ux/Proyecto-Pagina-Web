@@ -2,10 +2,10 @@ const test = require('node:test');
 const assert = require('node:assert');
 const { abrir } = require('./ayuda');
 
-const visibles = (page) => page.locator('[data-panel]:visible').evaluateAll((p) => p.map((e) => e.dataset.panel));
+const visibles = (page) => page.locator('#maquinas [data-panel]:visible').evaluateAll((p) => p.map((e) => e.dataset.panel));
 
 test('elegir máquina muestra solo su ficha y la galería cambia la foto', async () => {
-  const { page, cerrar } = await abrir('maquinas.html');
+  const { page, cerrar } = await abrir('index.html');
   try {
     assert.deepStrictEqual(await visibles(page), ['vitro-s1']);
     const grande = page.locator('[data-panel="vitro-s1"] .foto');
@@ -20,7 +20,7 @@ test('elegir máquina muestra solo su ficha y la galería cambia la foto', async
 
 test('el ancla elige la máquina y una inexistente muestra la primera', async () => {
   for (const [ancla, esperado] of [['zensia', 'zensia'], ['otra', 'vitro-s1']]) {
-    const { page, cerrar } = await abrir(`maquinas.html#${ancla}`);
+    const { page, cerrar } = await abrir(`index.html#${ancla}`);
     try {
       assert.deepStrictEqual(await visibles(page), [esperado]);
     } finally { await cerrar(); }
