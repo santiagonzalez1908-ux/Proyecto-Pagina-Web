@@ -17,7 +17,6 @@ if (typeof document !== 'undefined') {
   const portada = document.querySelector('.portada');
   const diapositivas = [...portada.querySelectorAll('.diapositiva')];
   const pestanas = [...portada.querySelectorAll('.pestanas button')];
-  const raya = portada.querySelector('.raya');
   const pausa = portada.querySelector('.pausa');
   const flotante = document.querySelector('.flotante');
   const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -37,12 +36,6 @@ if (typeof document !== 'undefined') {
     bajada.firstChild.textContent = `${texto} `;
     bajada.href = `#${seccion}`;
   };
-  const subrayar = () => {
-    const activa = pestanas[Number(portada.dataset.destino ?? actual)];
-    raya.style.width = `${activa.offsetWidth}px`;
-    raya.style.transform = `translateX(${activa.offsetLeft}px)`;
-  };
-
   // Escala del marco de 1440 x 900 y tamaño de cada palabra.
   const medir = () => {
     const { width, height } = portada.getBoundingClientRect();
@@ -64,7 +57,6 @@ if (typeof document !== 'undefined') {
       palabra.style.letterSpacing = `${espacio}em`;
       palabra.style.top = `calc(${225 + 0.349 * tamano - 0.85 * tamano} * var(--u))`;
     });
-    subrayar();
   };
 
   const terminar = (saliente, entrante) => {
@@ -81,7 +73,6 @@ if (typeof document !== 'undefined') {
     const entrante = diapositivas[destino];
     portada.dataset.destino = destino;
     pestanas.forEach((p, i) => (i === destino ? p.setAttribute('aria-current', 'true') : p.removeAttribute('aria-current')));
-    subrayar();
     const listo = () => {
       terminar(saliente, entrante);
       actual = destino;
@@ -166,7 +157,7 @@ if (typeof document !== 'undefined') {
     primera.querySelectorAll('.capa').forEach((capa) => {
       capa.animate([{ transform: `translateX(${PROFUNDIDAD[capa.dataset.capa] * ancho}px)` }, { transform: 'none' }], { duration: 900, easing: curva });
     });
-    ['.pestanas', 'h1', '.anterior', '.bajada', '.cotizar', '.posterior'].forEach((s, i) => {
+    ['.pestanas', 'h1', '.anterior', '.bajada', '.posterior'].forEach((s, i) => {
       portada.querySelector(s).animate([{ opacity: 0, translate: '0 14px' }, { opacity: 1, translate: '0 0' }], { duration: 1000, delay: 330 + i * 80, easing: curva, fill: 'backwards' });
     });
   });
