@@ -3,7 +3,7 @@ const assert = require('node:assert');
 const fs = require('node:fs');
 const { abrir, SITIO } = require('./ayuda');
 
-const SECCIONES = ['inicio', 'frase', 'planes', 'pagos', 'bebidas', 'proveedores', 'servicio', 'contacto'];
+const SECCIONES = ['inicio', 'frase', 'planes', 'pagos', 'bebidas', 'proveedores', 'nosotros', 'contacto'];
 
 test('una sola página, con las secciones en orden y el menú apuntando a ellas', async () => {
   assert.deepStrictEqual(fs.readdirSync(SITIO).filter((f) => f.endsWith('.html')), ['index.html']);
@@ -18,8 +18,8 @@ test('una sola página, con las secciones en orden y el menú apuntando a ellas'
 test('ir a otra sección marca el menú', async () => {
   const { page, cerrar } = await abrir('index.html', { reducedMotion: 'reduce' });
   try {
-    await page.click('.cabecera nav a[href="#servicio"]');
-    await page.waitForFunction(() => document.querySelector('.cabecera nav a[aria-current]')?.getAttribute('href') === '#servicio', null, { timeout: 3000 });
+    await page.click('.cabecera nav a[href="#nosotros"]');
+    await page.waitForFunction(() => document.querySelector('.cabecera nav a[aria-current]')?.getAttribute('href') === '#nosotros', null, { timeout: 3000 });
   } finally { await cerrar(); }
 });
 
@@ -32,15 +32,14 @@ test('en celular el menú se cierra al elegir una sección', async () => {
   } finally { await cerrar(); }
 });
 
-test('los bloques se despliegan', async () => {
-  const { page, cerrar } = await abrir('index.html');
+test('quiénes somos muestra el texto de Leinco y ya no hay sección de servicio', async () => {
+  const { page, cerrar } = await abrir('index.html', { reducedMotion: 'reduce' });
   try {
-    for (const id of ['servicio']) {
-      const bloque = page.locator(`#${id} details`).first();
-      assert.strictEqual(await bloque.locator('p').first().isVisible(), false);
-      await bloque.locator('summary').click();
-      await bloque.locator('p').first().waitFor({ state: 'visible', timeout: 2000 });
-    }
+    assert.strictEqual(await page.locator('#nosotros h2').innerText(), 'Quiénes somos');
+    const texto = await page.locator('#nosotros').innerText();
+    assert.ok(texto.includes('En Leinco Colombia, contamos con 10 años de experiencia en el sector del vending, ofreciendo soluciones de café y bebidas calientes para empresas, oficinas y establecimientos comerciales.'), texto);
+    assert.ok(texto.includes('en menos de 24 horas'));
+    assert.strictEqual(await page.locator('#servicio').count(), 0);
   } finally { await cerrar(); }
 });
 

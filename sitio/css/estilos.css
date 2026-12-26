@@ -23,7 +23,7 @@ h3 { font-size: 1.45rem; margin-bottom: .5rem; }
 .boton, .boton-whatsapp { display: inline-block; border-radius: 999px; padding: .65rem 1.3rem; text-decoration: none; font-weight: 600; transition: translate 160ms var(--ease-out), scale 140ms var(--ease-out), box-shadow 160ms ease; }
 .boton { background: var(--azul); color: var(--blanco); }
 .boton-whatsapp { background: #128C4B; color: var(--blanco); }
-button, summary, .boton, .boton-whatsapp { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+button, .boton, .boton-whatsapp { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 @media (hover: hover) and (pointer: fine) {
   .boton:hover, .boton-whatsapp:hover { translate: 0 -2px; box-shadow: 0 8px 20px rgb(10 26 92 / .2); }
 }
@@ -88,11 +88,6 @@ button:active, .boton:active, .boton-whatsapp:active { scale: 0.97; }
 .revelar { opacity: 0; translate: 0 16px; }
 .revelar.visible { opacity: 1; translate: 0 0; transition: opacity 500ms var(--ease-out), translate 500ms var(--ease-out); }
 
-details { border: 1px solid #e6e6ea; border-radius: 14px; background: var(--blanco); padding: 1rem 1.25rem; margin-bottom: .8rem; }
-summary { cursor: pointer; font-family: var(--titulo); font-size: 1.25rem; color: var(--azul); }
-details > :not(summary) { margin-top: .75rem; }
-details::details-content { height: 0; overflow: clip; opacity: 0; transition: height 250ms var(--ease-out), opacity 250ms var(--ease-out), content-visibility 250ms allow-discrete; }
-details[open]::details-content { height: auto; opacity: 1; }
 .pendiente { display: inline-block; font-size: .85rem; border: 1px dashed var(--plata); border-radius: 6px; padding: .15rem .6rem; }
 
 @media (max-width: 1080px) {
@@ -195,3 +190,11 @@ details[open]::details-content { height: auto; opacity: 1; }
 .marcas h3 { font-family: Poppins, system-ui, sans-serif; font-weight: 600; font-size: 1.15rem; }
 .marcas p { color: var(--gris); font-size: .9rem; }
 .seccion h2 { font-family: Poppins, system-ui, sans-serif; font-weight: 700; }
+
+/* Quiénes somos */
+.nosotros-rejilla { display: grid; gap: 2.5rem; align-items: center; }
+.nosotros-rejilla p { margin-top: 1rem; }
+.nosotros-rejilla img { width: 100%; height: auto; border-radius: 20px; }
+.cifras { display: flex; flex-wrap: wrap; gap: 2.5rem; list-style: none; padding: 0; margin-top: 1.75rem; color: var(--gris); }
+.cifras strong { display: block; font: 700 2.4rem/1.2 Poppins, system-ui, sans-serif; color: var(--azul); }
+@media (min-width: 900px) { .nosotros-rejilla { grid-template-columns: 1.1fr 1fr; gap: 3.5rem; } }
