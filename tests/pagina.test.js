@@ -3,7 +3,7 @@ const assert = require('node:assert');
 const fs = require('node:fs');
 const { abrir, SITIO } = require('./ayuda');
 
-const SECCIONES = ['inicio', 'frase', 'nosotros', 'maquinas', 'modalidades', 'planes', 'bebidas', 'proveedores', 'servicio'];
+const SECCIONES = ['inicio', 'frase', 'planes', 'bebidas', 'proveedores', 'servicio'];
 
 test('una sola página, con las secciones en orden y el menú apuntando a ellas', async () => {
   assert.deepStrictEqual(fs.readdirSync(SITIO).filter((f) => f.endsWith('.html')), ['index.html']);
@@ -15,12 +15,12 @@ test('una sola página, con las secciones en orden y el menú apuntando a ellas'
   } finally { await cerrar(); }
 });
 
-test('ir a otra sección no cambia la máquina elegida y marca el menú', async () => {
+test('ir a otra sección no cambia la bebida elegida y marca el menú', async () => {
   const { page, cerrar } = await abrir('index.html', { reducedMotion: 'reduce' });
   try {
-    await page.click('[data-opcion="zensia"]');
+    await page.click('[data-opcion="latte"]');
     await page.click('.cabecera nav a[href="#servicio"]');
-    assert.ok(await page.locator('[data-panel="zensia"]').isVisible());
+    assert.ok(await page.locator('[data-panel="latte"]').isVisible());
     await page.waitForFunction(() => document.querySelector('.cabecera nav a[aria-current]')?.getAttribute('href') === '#servicio', null, { timeout: 3000 });
   } finally { await cerrar(); }
 });
@@ -37,13 +37,12 @@ test('en celular el menú se cierra al elegir una sección', async () => {
 test('los bloques se despliegan', async () => {
   const { page, cerrar } = await abrir('index.html');
   try {
-    for (const id of ['nosotros', 'modalidades', 'servicio']) {
+    for (const id of ['servicio']) {
       const bloque = page.locator(`#${id} details`).first();
       assert.strictEqual(await bloque.locator('p').first().isVisible(), false);
       await bloque.locator('summary').click();
       await bloque.locator('p').first().waitFor({ state: 'visible', timeout: 2000 });
     }
-    assert.deepStrictEqual(await page.locator('#modalidades summary').allInnerTexts(), ['Venta por bebidas', 'Empresarial', 'Venta al público']);
   } finally { await cerrar(); }
 });
 

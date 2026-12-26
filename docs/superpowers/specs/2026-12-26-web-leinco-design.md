@@ -76,3 +76,5 @@ El usuario pidió adaptar a la máquina de café un encargo detallado de portada
 **Ajuste:** los títulos gigantes se redujeron (máx. ~820 px de diseño). La diapositiva de bebidas usa las tazas con salpicaduras que entregó el usuario (material/portada/tazas-salpicando.webp), separadas en piezas que flotan.
 
 **Aprobada la portada.** Debajo se añadieron, a pedido del usuario: la frase principal («Dale a tu equipo y tus clientes el café que se merecen, sin disparar tu presupuesto.») con foto de oficina, y la sección de planes (Alquiler, Edificios, Corporativo). Por confirmar: si los planes reemplazan a «Modalidades».
+
+**Ajuste:** el usuario retiró las secciones «Quiénes somos», «Máquinas» y «Modalidades». Orden vigente: portada, frase, planes, bebidas, proveedores, servicio.

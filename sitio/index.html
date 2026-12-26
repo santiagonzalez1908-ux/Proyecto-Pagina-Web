@@ -14,9 +14,6 @@
       <button class="menu-boton" type="button" aria-expanded="false">Menú</button>
       <nav aria-label="Principal">
         <a href="#inicio">Inicio</a>
-        <a href="#nosotros">Quiénes somos</a>
-        <a href="#maquinas">Máquinas</a>
-        <a href="#modalidades">Modalidades</a>
         <a href="#planes">Planes</a>
         <a href="#bebidas">Bebidas</a>
         <a href="#proveedores">Proveedores</a>
@@ -27,7 +24,7 @@
   </header>
   <main>
     <section id="inicio" class="portada" data-actual="0" data-tono="oscuro" aria-label="Máquinas, productos y bebidas de Leinco">
-      <div class="diapositiva activa" style="background:#0A1A5C" data-tono="oscuro" data-texto="Vitro S1 de mesón y Zensia de piso" data-seccion="maquinas"><div class="marco">
+      <div class="diapositiva activa" style="background:#0A1A5C" data-tono="oscuro" data-texto="Vitro S1 de mesón y Zensia de piso" data-seccion="planes"><div class="marco">
         <div class="capa" data-capa="palabra"><p class="palabra" aria-hidden="true">Máquinas</p></div>
         <div class="capa" data-capa="sombra"><span class="sombra" style="left:calc(440.0 * var(--u));top:calc(738.0 * var(--u));width:calc(300 * var(--u));height:calc(28 * var(--u))"></span><span class="sombra" style="left:calc(729.0 * var(--u));top:calc(738.0 * var(--u));width:calc(270 * var(--u));height:calc(28 * var(--u))"></span><span class="sombra" style="left:calc(260.0 * var(--u));top:calc(638.0 * var(--u));width:calc(170 * var(--u));height:calc(24 * var(--u))"></span><span class="sombra" style="left:calc(1238.0 * var(--u));top:calc(627.0 * var(--u));width:calc(160 * var(--u));height:calc(22 * var(--u))"></span></div>
         <div class="capa" data-capa="botella"><img class="maquina" src="img/portada-maquina/vitro-s1.webp" alt="Máquina de café Azkoyen Vitro S1" style="position:absolute;left:calc(455 * var(--u));top:calc(337 * var(--u));width:calc(270 * var(--u))"><img class="maquina" src="img/portada-maquina/zensia.webp" alt="Máquina de café Azkoyen Zensia" style="position:absolute;left:calc(748 * var(--u));top:calc(252 * var(--u));width:calc(232 * var(--u))"></div>
@@ -55,7 +52,7 @@
         <span class="raya"></span>
       </div>
       <h1>El café de su oficina también habla de su empresa</h1>
-      <a class="bajada" href="#maquinas">Vitro S1 de mesón y Zensia de piso <span aria-hidden="true">→</span></a>
+      <a class="bajada" href="#planes">Vitro S1 de mesón y Zensia de piso <span aria-hidden="true">→</span></a>
       <a class="boton-whatsapp cotizar" data-evento="whatsapp" href="#">COTIZAR</a>
       <button class="flecha anterior" type="button" aria-label="Anterior"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M24 14H4 M12 6l-8 8 8 8"/></svg></button>
       <button class="flecha posterior" type="button" aria-label="Siguiente"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 14h20 M16 6l8 8-8 8"/></svg></button>
@@ -73,73 +70,6 @@
       </div>
     </section>
 
-    <section id="nosotros" class="seccion">
-      <div class="contenedor panel">
-        <div>
-          <h2>Quiénes somos</h2>
-          <p>Leinco Colombia lleva máquinas de café e insumos a las empresas.</p><br>
-          <details><summary>Qué hacemos</summary><p>Trabajamos con máquinas de café e insumos de marcas reconocidas para las oficinas.</p></details>
-          <details><summary>Para quién</summary><p>Para empresas que quieren mejorar el café de sus oficinas.</p></details>
-          <details><summary>Nuestra historia</summary><p><span class="pendiente">Texto pendiente</span></p></details>
-        </div>
-        <img class="foto" src="img/portada/sala-estar-vitro-s1.webp" alt="Equipo conversando con café">
-      </div>
-    </section>
-    <section id="maquinas" class="seccion gris">
-      <div class="contenedor" data-selector>
-        <h2>Nuestras máquinas</h2>
-        <p>Elija una máquina para conocerla.</p>
-        <div class="opciones">
-          <button type="button" data-opcion="vitro-s1">Vitro S1</button>
-          <button type="button" data-opcion="zensia">Zensia</button>
-        </div>
-        <article class="panel" data-panel="vitro-s1">
-          <div>
-            <img class="foto" src="img/maquinas/vitro-s1-marmol.webp" alt="Vitro S1 sobre mesón de mármol">
-            <div class="miniaturas">
-              <button type="button" aria-pressed="true"><img src="img/maquinas/vitro-s1-marmol.webp" alt="Vitro S1 sobre mesón de mármol"></button>
-              <button type="button" aria-pressed="false"><img src="img/maquinas/vitro-s1-oficina-madera.webp" alt="Vitro S1 en oficina con madera"></button>
-              <button type="button" aria-pressed="false"><img src="img/maquinas/vitro-s1-oficina-abierta.webp" alt="Vitro S1 en oficina abierta"></button>
-              <button type="button" aria-pressed="false"><img src="img/maquinas/vitro-s1-cafeteria.webp" alt="Vitro S1 en cafetería de empresa"></button>
-              <button type="button" aria-pressed="false"><img src="img/maquinas/vitro-s1-ladrillo.webp" alt="Vitro S1 en espacio de ladrillo"></button>
-            </div>
-          </div>
-          <div>
-            <h3>Azkoyen Vitro S1</h3>
-            <p>Máquina de mesón con selección de bebidas en un toque.</p>
-            <p><span class="pendiente">Ficha técnica pendiente: capacidad, medidas y requisitos</span></p>
-            <p><a class="boton-whatsapp" data-evento="whatsapp" href="#">Preguntar por WhatsApp</a></p>
-          </div>
-        </article>
-        <article class="panel" data-panel="zensia">
-          <div>
-            <img class="foto" src="img/portada/equipo-zensia.webp" alt="Equipo tomando café junto a la Zensia">
-            <div class="miniaturas">
-              <button type="button" aria-pressed="true"><img src="img/portada/equipo-zensia.webp" alt="Equipo tomando café junto a la Zensia"></button>
-              <button type="button" aria-pressed="false"><img src="img/portada/persona-relajada-zensia.webp" alt="Persona disfrutando café con la Zensia al fondo"></button>
-            </div>
-          </div>
-          <div>
-            <h3>Azkoyen Zensia</h3>
-            <p>Máquina de piso con amplio menú de bebidas.</p>
-            <p><span class="pendiente">Ficha técnica pendiente: capacidad, medidas y requisitos</span></p>
-            <p><a class="boton-whatsapp" data-evento="whatsapp" href="#">Preguntar por WhatsApp</a></p>
-          </div>
-        </article>
-      </div>
-    </section>
-    <section id="modalidades" class="seccion">
-      <div class="contenedor panel">
-        <div>
-          <h2>Modalidades</h2>
-          <p>Elija una para ver su detalle.</p><br>
-          <details><summary>Venta por bebidas</summary><p><span class="pendiente">Detalle pendiente</span></p><p><a class="boton-whatsapp" data-evento="whatsapp" href="#">Preguntar por WhatsApp</a></p></details>
-          <details><summary>Empresarial</summary><p><span class="pendiente">Detalle pendiente</span></p><p><a class="boton-whatsapp" data-evento="whatsapp" href="#">Preguntar por WhatsApp</a></p></details>
-          <details><summary>Venta al público</summary><p><span class="pendiente">Detalle pendiente</span></p><p><a class="boton-whatsapp" data-evento="whatsapp" href="#">Preguntar por WhatsApp</a></p></details>
-        </div>
-        <img class="foto" src="img/portada/coworking-vitro-s1.webp" alt="Personas tomando café en una oficina">
-      </div>
-    </section>
     <section id="planes" class="seccion planes">
       <div class="contenedor">
         <h2>Elige cómo quieres tener café en tu empresa.</h2>

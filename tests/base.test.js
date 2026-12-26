@@ -23,13 +23,13 @@ test('sin número, el botón avisa que está pendiente', async () => {
   } finally { await cerrar(); }
 });
 
-test('a 360 px no hay desplazamiento y el menú muestra ocho enlaces', async () => {
+test('a 360 px no hay desplazamiento y el menú muestra cinco enlaces', async () => {
   const { page, cerrar } = await abrir('index.html', { viewport: { width: 360, height: 740 } });
   try {
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth) <= 360);
     await page.click('.menu-boton');
     const enlaces = page.locator('.cabecera nav a');
-    assert.strictEqual(await enlaces.count(), 8);
+    assert.strictEqual(await enlaces.count(), 5);
     for (let i = 0; i < 7; i++) assert.ok(await enlaces.nth(i).isVisible());
   } finally { await cerrar(); }
 });

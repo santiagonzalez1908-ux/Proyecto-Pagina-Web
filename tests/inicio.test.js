@@ -118,7 +118,7 @@ test('en celular se ven las dos tazas completas', async () => {
 test('el texto bajo cada diapositiva lleva a su sección', async () => {
   const { page, cerrar } = await abrir('index.html', { reducedMotion: 'reduce' });
   try {
-    for (const [n, destino] of [[1, '#maquinas'], [2, '#proveedores'], [3, '#bebidas']]) {
+    for (const [n, destino] of [[1, '#planes'], [2, '#proveedores'], [3, '#bebidas']]) {
       await page.click(`.pestanas button:nth-of-type(${n})`);
       assert.strictEqual(await page.locator('.bajada').getAttribute('href'), destino);
     }

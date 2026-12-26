@@ -91,10 +91,6 @@ button, summary, .boton, .boton-whatsapp { -webkit-tap-highlight-color: transpar
 .panel .foto { border-radius: 16px; aspect-ratio: 3 / 2; object-fit: cover; width: 100%; }
 .panel p { margin-bottom: 1rem; }
 .taza { width: min(100%, 320px); margin-inline: auto; }
-.miniaturas { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .75rem; }
-.miniaturas button { border: 2px solid transparent; border-radius: 10px; padding: 0; background: none; cursor: pointer; overflow: hidden; transition: border-color 200ms ease, scale 140ms var(--ease-out); }
-.miniaturas button[aria-pressed="true"] { border-color: var(--azul); }
-.miniaturas img { width: 84px; height: 56px; object-fit: cover; }
 @keyframes entrar { from { opacity: 0; transform: translateY(14px); } }
 
 button:active, .boton:active, .boton-whatsapp:active { scale: 0.97; }
