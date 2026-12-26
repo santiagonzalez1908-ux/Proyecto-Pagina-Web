@@ -41,7 +41,7 @@ test('los bloques se despliegan', async () => {
       const bloque = page.locator(`#${id} details`).first();
       assert.strictEqual(await bloque.locator('p').first().isVisible(), false);
       await bloque.locator('summary').click();
-      assert.ok(await bloque.locator('p').first().isVisible());
+      await bloque.locator('p').first().waitFor({ state: 'visible', timeout: 2000 });
     }
     assert.deepStrictEqual(await page.locator('#modalidades summary').allInnerTexts(), ['Venta por bebidas', 'Empresarial', 'Venta al público']);
   } finally { await cerrar(); }

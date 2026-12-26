@@ -28,6 +28,21 @@ if (typeof document !== 'undefined') {
   }, { rootMargin: '-45% 0px -50% 0px' });
   document.querySelectorAll('main > section').forEach((s) => vigia.observe(s));
 
+  // Cada sección aparece una sola vez al llegar a ella. Sin JavaScript o con
+  // movimiento reducido no se oculta nada.
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const revelado = new IntersectionObserver((entradas) => {
+      entradas.filter((e) => e.isIntersecting).forEach((e) => {
+        e.target.classList.add('visible');
+        revelado.unobserve(e.target);
+      });
+    }, { rootMargin: '0px 0px -10% 0px' });
+    document.querySelectorAll('main > section:not(#inicio) > .contenedor').forEach((bloque) => {
+      bloque.classList.add('revelar');
+      revelado.observe(bloque);
+    });
+  }
+
   const enlace = enlaceWhatsApp(window.LEINCO?.whatsapp, window.LEINCO?.mensaje);
   document.querySelectorAll('.boton-whatsapp').forEach((boton) => {
     if (enlace) {

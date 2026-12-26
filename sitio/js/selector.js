@@ -22,6 +22,9 @@ document.querySelectorAll('.miniaturas button').forEach((boton) => {
     const mini = boton.querySelector('img');
     foto.src = mini.src;
     foto.alt = mini.alt;
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      foto.animate([{ opacity: 0.4 }, { opacity: 1 }], { duration: 220, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' });
+    }
     panel.querySelectorAll('.miniaturas button').forEach((b) => b.setAttribute('aria-pressed', b === boton));
   });
 });
