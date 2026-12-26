@@ -13,7 +13,7 @@ h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); margin-bottom: 1rem; }
 
 .cabecera { position: sticky; top: 0; z-index: 10; background: var(--blanco); border-bottom: 1px solid #e6e6ea; }
 .cabecera .contenedor { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; padding-block: .6rem; }
-.marca img { height: 56px; width: auto; }
+.marca img { height: 68px; width: auto; }
 .cabecera nav { display: flex; gap: 1.25rem; margin-left: auto; }
 .cabecera nav a { color: var(--gris); text-decoration: none; font-size: .95rem; padding-block: .3rem; border-bottom: 2px solid transparent; }
 .cabecera nav a:hover, .cabecera nav a[aria-current] { color: var(--azul); border-color: var(--azul); }
@@ -44,6 +44,7 @@ h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); margin-bottom: 1rem; }
 .puntos button[aria-current="true"] { background: var(--blanco); }
 
 .rejilla { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+.cinco { grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
 .tarjeta { background: var(--blanco); border: 1px solid #e6e6ea; border-radius: 16px; overflow: hidden; text-decoration: none; color: inherit; transition: transform .25s, box-shadow .25s; }
 a.tarjeta:hover { transform: translateY(-6px); box-shadow: 0 18px 34px rgb(10 26 92 / .15); }
 .tarjeta img { aspect-ratio: 3 / 2; object-fit: cover; width: 100%; }
@@ -54,6 +55,7 @@ a.tarjeta:hover { transform: translateY(-6px); box-shadow: 0 18px 34px rgb(10 26
 .opciones button[aria-pressed="true"] { background: var(--azul); border-color: var(--azul); color: var(--blanco); }
 .panel { display: grid; gap: 2rem; align-items: center; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); animation: entrar .45s ease; }
 .panel .foto { border-radius: 16px; aspect-ratio: 3 / 2; object-fit: cover; width: 100%; }
+.panel p { margin-bottom: 1rem; }
 .taza { width: min(100%, 320px); margin-inline: auto; }
 .miniaturas { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .75rem; }
 .miniaturas button { border: 2px solid transparent; border-radius: 10px; padding: 0; background: none; cursor: pointer; overflow: hidden; }
@@ -73,7 +75,7 @@ details[open] > :not(summary) { animation: entrar .35s ease; margin-top: .75rem;
   .cabecera nav { display: none; width: 100%; flex-direction: column; gap: .2rem; }
   .cabecera.abierta nav { display: flex; }
   .cabecera .contenedor > .boton-whatsapp { display: none; }
-  .marca img { height: 46px; }
+  .marca img { height: 54px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
