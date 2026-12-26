@@ -50,7 +50,7 @@ button, summary, .boton, .boton-whatsapp { -webkit-tap-highlight-color: transpar
 .pieza { position: absolute; display: block; }
 .pieza img { width: 100%; transform: rotate(var(--giro)); animation: flotar 4s ease-in-out infinite alternate; -webkit-user-drag: none; }
 .maquina, .producto { -webkit-user-drag: none; height: auto; }
-.composicion { position: absolute; left: calc(290 * var(--u)); top: calc(240 * var(--u)); width: calc(860 * var(--u)); aspect-ratio: 3 / 2; }
+.composicion { position: absolute; left: calc(330 * var(--u)); top: calc(240 * var(--u)); width: calc(780 * var(--u)); aspect-ratio: 3 / 2; }
 .movil .composicion { left: calc(410 * var(--u)); top: calc(340 * var(--u)); width: calc(620 * var(--u)); }
 [data-capa="esquina"] { filter: blur(calc(9 * var(--u))); }
 @keyframes flotar { from { transform: translateY(calc(-7 * var(--u))) rotate(calc(var(--giro) - 3deg)); } to { transform: translateY(calc(7 * var(--u))) rotate(calc(var(--giro) + 3deg)); } }
