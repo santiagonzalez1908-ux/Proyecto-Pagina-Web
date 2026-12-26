@@ -8,6 +8,12 @@ if (typeof module !== 'undefined') module.exports = { enlaceWhatsApp };
 if (typeof document !== 'undefined') {
   // El menú se conecta primero: no depende de config.js.
   document.documentElement.classList.add('js');
+
+  // La página siempre abre en el inicio: el navegador no recupera la posición
+  // anterior y se quita la sección (#...) que traiga el enlace.
+  history.scrollRestoration = 'manual';
+  if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+  scrollTo({ top: 0, behavior: 'instant' });
   const menu = document.querySelector('.menu-boton');
   menu.addEventListener('click', () => {
     const abierto = document.querySelector('.cabecera').classList.toggle('abierta');

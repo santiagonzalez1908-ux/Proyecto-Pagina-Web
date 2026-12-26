@@ -75,3 +75,20 @@ test('tres planes, cada uno con su botón de cotización por WhatsApp', async ()
     assert.ok(mensajes.every(Boolean) && new Set(mensajes).size === 3, `${mensajes}`);
   } finally { await cerrar(); }
 });
+
+test('la página siempre abre en el inicio, aunque el enlace traiga una sección o se recargue', async () => {
+  const { page, cerrar } = await abrir('index.html#proveedores', { viewport: { width: 390, height: 844 } });
+  try {
+    await page.waitForTimeout(800);
+    assert.strictEqual(await page.evaluate(() => scrollY), 0, 'enlace con sección');
+    assert.strictEqual(await page.evaluate(() => location.hash), '');
+    await page.evaluate(() => scrollTo({ top: 2000, behavior: 'instant' }));
+    await page.reload();
+    await page.waitForTimeout(800);
+    assert.strictEqual(await page.evaluate(() => scrollY), 0, 'al recargar');
+    // El menú sigue llevando a cada sección.
+    await page.click('.menu-boton');
+    await page.click('.cabecera nav a[href="#planes"]');
+    await page.waitForFunction(() => scrollY > 300);
+  } finally { await cerrar(); }
+});
