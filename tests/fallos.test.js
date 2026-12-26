@@ -3,9 +3,8 @@ const assert = require('node:assert');
 const { chromium } = require('playwright');
 const path = require('node:path');
 const { pathToFileURL } = require('node:url');
-const { abrir, SITIO } = require('./ayuda');
+const { SITIO } = require('./ayuda');
 
-const activa = (page) => page.evaluate(() => [...document.querySelectorAll('.diapositiva')].findIndex((d) => d.classList.contains('activa')));
 const url = (p) => pathToFileURL(path.join(SITIO, p)).href;
 
 test('sin JavaScript, el celular conserva el menú y avisa sobre WhatsApp', async () => {
@@ -30,24 +29,4 @@ test('si config.js falla, el menú sigue abriendo', async () => {
     await page.click('.menu-boton', { timeout: 3000 });
     assert.ok(await page.locator('.cabecera nav a').nth(3).isVisible());
   } finally { await navegador.close(); }
-});
-
-test('el carrusel tiene pausa y respeta la elección manual', async () => {
-  const { page, cerrar } = await abrir('index.html');
-  try {
-    await page.locator('.puntos button').nth(2).focus();
-    await page.keyboard.press('Enter');
-    await page.evaluate(() => document.activeElement.blur());
-    await page.mouse.move(0, 0);
-    await page.waitForTimeout(7000);
-    assert.strictEqual(await activa(page), 2, 'no debe avanzar tras elegir a mano');
-    await page.click('.pausa');
-    assert.strictEqual(await page.locator('.pausa').getAttribute('aria-label'), 'Pausar imágenes');
-    await page.evaluate(() => document.activeElement.blur());
-    await page.mouse.move(0, 0);
-    await page.waitForTimeout(7000);
-    assert.strictEqual(await activa(page), 3, 'al reanudar debe avanzar');
-    await page.click('.pausa');
-    assert.strictEqual(await page.locator('.pausa').getAttribute('aria-label'), 'Reanudar imágenes');
-  } finally { await cerrar(); }
 });

@@ -2,36 +2,93 @@ const test = require('node:test');
 const assert = require('node:assert');
 const { abrir } = require('./ayuda');
 
-const activa = (page) => page.evaluate(() => [...document.querySelectorAll('.diapositiva')].findIndex((d) => d.classList.contains('activa')));
+const actual = (page) => page.locator('#inicio').getAttribute('data-actual');
+const quieta = (page) => page.waitForFunction(() => !document.querySelector('#inicio').dataset.enTransicion, null, { timeout: 4000 });
 
-test('siguiente da la vuelta en ambos sentidos', () => {
-  const { siguiente } = require('../sitio/js/carrusel.js');
-  assert.strictEqual(siguiente(0, -1, 5), 4);
-  assert.strictEqual(siguiente(4, 1, 5), 0);
+test('la cortina sigue la curva medida', () => {
+  const { cobertura } = require('../sitio/js/portada.js');
+  assert.strictEqual(cobertura(0), 0);
+  assert.strictEqual(cobertura(1), 1);
+  assert.ok(Math.abs(cobertura(0.583) - 0.55) < 1e-9);
+  for (let t = 0.01; t <= 1; t += 0.01) assert.ok(cobertura(t) >= cobertura(t - 0.01));
 });
 
-test('portada con la frase, flechas y puntos', async () => {
-  const { page, cerrar } = await abrir('index.html');
+test('cuatro bebidas; pestañas, flechas y teclado cambian y dan la vuelta', async () => {
+  const { page, cerrar } = await abrir('index.html', { viewport: { width: 1440, height: 900 } });
   try {
+    assert.deepStrictEqual(await page.locator('.pestanas button').allInnerTexts(), ['Espresso', 'Capuchino', 'Latte', 'Chocolate']);
     assert.strictEqual(await page.locator('h1').innerText(), 'El café de su oficina también habla de su empresa');
-    assert.strictEqual(await activa(page), 0);
-    await page.click('.posterior');
-    assert.strictEqual(await activa(page), 1);
-    await page.click('.anterior');
-    assert.strictEqual(await activa(page), 0);
-    await page.locator('.puntos button').nth(3).click();
-    assert.strictEqual(await activa(page), 3);
+    assert.strictEqual(await actual(page), '0');
+    for (const [accion, esperado] of [[() => page.click('.anterior'), '3'], [() => page.click('.posterior'), '0'], [() => page.keyboard.press('ArrowRight'), '1'], [() => page.click('.pestanas button:nth-of-type(3)'), '2']]) {
+      await accion();
+      await quieta(page);
+      assert.strictEqual(await actual(page), esperado);
+    }
+    assert.strictEqual(await page.locator('.diapositiva:visible').count(), 1);
+    const [raya, pestana] = await Promise.all(['.raya', '.pestanas [aria-current="true"]'].map((s) => page.locator(s).evaluate((e) => Math.round(e.getBoundingClientRect().width))));
+    await page.waitForTimeout(700);
+    assert.ok(Math.abs(await page.locator('.raya').evaluate((e) => e.getBoundingClientRect().width) - pestana) <= 1, `${raya} ${pestana}`);
     assert.deepStrictEqual(page.errores, []);
   } finally { await cerrar(); }
 });
 
-test('avanza solo, salvo con movimiento reducido', async () => {
-  for (const [reducedMotion, esperada] of [['no-preference', 1], ['reduce', 0]]) {
-    const { page, cerrar } = await abrir('index.html', { reducedMotion });
+test('deslizar con el dedo o el ratón cambia de bebida', async () => {
+  const { page, cerrar } = await abrir('index.html', { viewport: { width: 1440, height: 900 } });
+  try {
+    await page.mouse.move(900, 500);
+    await page.mouse.down();
+    await page.mouse.move(700, 505);
+    await page.mouse.up();
+    await quieta(page);
+    assert.strictEqual(await actual(page), '1');
+  } finally { await cerrar(); }
+});
+
+test('avanza sola, espera tras una acción y se puede pausar', async () => {
+  const { page, cerrar } = await abrir('index.html');
+  try {
+    await page.waitForFunction(() => document.querySelector('#inicio').dataset.actual === '1', null, { timeout: 4500 });
+    await page.click('.posterior');
+    await quieta(page);
+    const tras = await actual(page);
+    await page.waitForTimeout(3500);
+    assert.strictEqual(await actual(page), tras, 'espera 6 s');
+    await page.click('.pausa');
+    await page.waitForTimeout(7000);
+    assert.strictEqual(await actual(page), tras, 'en pausa no avanza');
+  } finally { await cerrar(); }
+});
+
+test('con movimiento reducido el cambio es inmediato', async () => {
+  const { page, cerrar } = await abrir('index.html', { reducedMotion: 'reduce' });
+  try {
+    await page.click('.posterior');
+    assert.strictEqual(await actual(page), '1');
+    assert.strictEqual(await page.locator('#inicio').getAttribute('data-en-transicion'), null);
+  } finally { await cerrar(); }
+});
+
+test('cabe en computador y celular, y la página sigue hacia abajo', async () => {
+  for (const [width, height] of [[1440, 900], [390, 844], [360, 640], [844, 390]]) {
+    const { page, cerrar } = await abrir('index.html', { viewport: { width, height }, reducedMotion: 'reduce' });
     try {
-      await page.mouse.move(0, 0);
-      await page.waitForTimeout(7000);
-      assert.strictEqual(await activa(page), esperada, reducedMotion);
+      await page.evaluate(() => document.fonts.ready);
+      const d = await page.evaluate(() => {
+        const caja = (s) => document.querySelector(s).getBoundingClientRect();
+        const hero = caja('#inicio');
+        const palabra = caja('.diapositiva .palabra');
+        return {
+          ancho: document.documentElement.scrollWidth,
+          palabra: [palabra.left, palabra.right],
+          fuera: ['.pestanas', '.anterior', '.posterior', '.pausa', '.cotizar'].filter((s) => { const c = caja(s); return c.left < -1 || c.right > innerWidth + 1 || c.top < hero.top - 1 || c.bottom > hero.bottom + 1; }),
+          maquina: document.querySelector('.maquina').naturalWidth,
+          sigue: document.documentElement.scrollHeight > innerHeight * 2,
+        };
+      });
+      assert.ok(d.ancho <= width, `${width}`);
+      assert.ok(d.palabra[0] >= -1 && d.palabra[1] <= width + 1, `palabra ${width}: ${d.palabra}`);
+      assert.deepStrictEqual(d.fuera, [], `${width}x${height}`);
+      assert.ok(d.maquina > 0 && d.sigue);
     } finally { await cerrar(); }
   }
 });

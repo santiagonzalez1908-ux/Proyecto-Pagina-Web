@@ -62,3 +62,9 @@ Mientras llega, se usa texto provisional marcado como «pendiente»; no se inven
 - Imágenes o logos de insumos; sin ellos va solo el nombre.
 - Fichas de las máquinas y foto de la Zensia sola.
 - Corregir la foto del escritorio, que dice «UITRO S1»; no se usará hasta entonces.
+
+## Portada de bebidas (cambio del 2026-12-26)
+El usuario pidió adaptar a la máquina de café un encargo detallado de portada tipo «deslizador de sabores». Reemplaza las fotos rotativas.
+- Cuatro bebidas (Espresso, Capuchino, Latte, Chocolate), cada una con color plano, palabra gigante, la Vitro S1 recortada en el centro e ingredientes flotando.
+- Cortina de 970 ms con la curva medida del encargo, paralaje por capas, avance cada 2,6 s con pausa de 6 s tras una acción, teclado y deslizamiento.
+- Cambios al adaptarlo: se conserva la cabecera del sitio; las pestañas van dentro de la portada; hay botón de pausa; la frase principal se mantiene; los ingredientes son ilustraciones propias.
