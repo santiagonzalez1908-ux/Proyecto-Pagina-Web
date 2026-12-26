@@ -101,16 +101,16 @@ test('juntas las dos máquinas, luego los productos, luego las tazas; colores de
       centro: [...e.querySelectorAll('[data-capa="botella"] img, [data-capa="fruta"] img.taza-volando')].map((i) => i.getAttribute('src').split('/').pop().split('.')[0]),
     })));
     assert.deepStrictEqual(d.map((x) => x.fondo), ['rgb(10, 26, 92)', 'rgb(255, 255, 255)', 'rgb(82, 82, 82)']);
-    assert.deepStrictEqual(d.map((x) => x.centro), [['vitro-s1', 'zensia'], ['cafe-quindio', 'juan-valdez'], ['chocolate', 'espresso', 'capuchino', 'americano', 'latte']]);
+    assert.deepStrictEqual(d.map((x) => x.centro), [['vitro-s1', 'zensia'], ['cafe-quindio', 'juan-valdez'], ['taza-negra', 'taza-latte']]);
   } finally { await cerrar(); }
 });
 
-test('en celular se ven las cinco tazas completas', async () => {
+test('en celular se ven las dos tazas completas', async () => {
   const { page, cerrar } = await abrir('index.html', { viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
   try {
     await page.click('.pestanas button:nth-of-type(3)');
     const cajas = await page.locator('.diapositiva.activa .taza-volando').evaluateAll((t) => t.map((e) => e.getBoundingClientRect()).map((c) => [c.left, c.right, c.width]));
-    assert.strictEqual(cajas.length, 5);
+    assert.strictEqual(cajas.length, 2);
     for (const [izq, der, ancho] of cajas) assert.ok(izq >= 0 && der <= 390 && ancho > 40, `${izq} ${der} ${ancho}`);
   } finally { await cerrar(); }
 });
@@ -122,5 +122,14 @@ test('el texto bajo cada diapositiva lleva a su sección', async () => {
       await page.click(`.pestanas button:nth-of-type(${n})`);
       assert.strictEqual(await page.locator('.bajada').getAttribute('href'), destino);
     }
+  } finally { await cerrar(); }
+});
+
+test('los títulos gigantes no pasan del 60 % del ancho en computador', async () => {
+  const { page, cerrar } = await abrir('index.html', { viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
+  try {
+    await page.evaluate(() => document.fonts.ready);
+    const anchos = await page.locator('.palabra').evaluateAll((p) => p.map((e) => e.getBoundingClientRect().width));
+    for (const ancho of anchos) assert.ok(ancho <= 1440 * 0.6, `${anchos}`);
   } finally { await cerrar(); }
 });

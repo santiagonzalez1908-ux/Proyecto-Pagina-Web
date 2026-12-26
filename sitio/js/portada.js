@@ -52,21 +52,17 @@ if (typeof document !== 'undefined') {
     portada.classList.toggle('movil', movil);
     const lienzo = document.createElement('canvas').getContext('2d');
     lienzo.font = '700 100px Poppins, system-ui, sans-serif';
-    const maximo = movil ? Math.min(1440, width / u) * 0.92 : 1330;
+    // Título contenido: como mucho 200 px de diseño y 820 de ancho.
+    const maximo = Math.min(820, movil ? (width / u) * 0.72 : 820);
     diapositivas.forEach((d) => {
       const palabra = d.querySelector('.palabra');
       const m = lienzo.measureText(palabra.textContent);
       const tinta = (m.actualBoundingBoxLeft + m.actualBoundingBoxRight) / 100;
-      const letras = palabra.textContent.length;
-      let tamano = 445;
-      let espacio = 0.005;
-      if ((tinta + espacio * (letras - 1)) * tamano > maximo) {
-        espacio = -0.035;
-        tamano = Math.min(445, (movil ? maximo : 1400) / (tinta + espacio * (letras - 1)));
-      }
+      const espacio = -0.02;
+      const tamano = Math.min(200, maximo / (tinta + espacio * (palabra.textContent.length - 1)));
       palabra.style.fontSize = `calc(${tamano} * var(--u))`;
       palabra.style.letterSpacing = `${espacio}em`;
-      palabra.style.top = `calc(${322 + 0.349 * tamano - 0.85 * tamano} * var(--u))`;
+      palabra.style.top = `calc(${225 + 0.349 * tamano - 0.85 * tamano} * var(--u))`;
     });
     subrayar();
   };

@@ -50,8 +50,8 @@ button, summary, .boton, .boton-whatsapp { -webkit-tap-highlight-color: transpar
 .pieza { position: absolute; display: block; }
 .pieza img { width: 100%; transform: rotate(var(--giro)); animation: flotar 4s ease-in-out infinite alternate; -webkit-user-drag: none; }
 .maquina, .producto { -webkit-user-drag: none; height: auto; }
-.copa { left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); width: calc(var(--w) * var(--u)); }
-.movil .copa { left: calc(var(--mx) * var(--u)); top: calc(var(--my) * var(--u)); width: calc(var(--mw) * var(--u)); }
+.composicion { position: absolute; left: calc(290 * var(--u)); top: calc(240 * var(--u)); width: calc(860 * var(--u)); aspect-ratio: 3 / 2; }
+.movil .composicion { left: calc(410 * var(--u)); top: calc(340 * var(--u)); width: calc(620 * var(--u)); }
 [data-capa="esquina"] { filter: blur(calc(9 * var(--u))); }
 @keyframes flotar { from { transform: translateY(calc(-7 * var(--u))) rotate(calc(var(--giro) - 3deg)); } to { transform: translateY(calc(7 * var(--u))) rotate(calc(var(--giro) + 3deg)); } }
 .portada[data-tono="claro"] { color: var(--azul); }
