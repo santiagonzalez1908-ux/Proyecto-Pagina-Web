@@ -29,6 +29,19 @@ if (typeof document !== 'undefined') {
   let aLaVista = true;
   let ultimaAccion = -Infinity;
 
+  const bajada = portada.querySelector('.bajada');
+  // Textos y color de la interfaz según la diapositiva que se ve.
+  const vestir = (diapositiva) => {
+    const { tono, texto, seccion } = diapositiva.dataset;
+    portada.dataset.tono = tono;
+    bajada.firstChild.textContent = `${texto} `;
+    bajada.href = `#${seccion}`;
+  };
+  bajada.addEventListener('click', () => {
+    const { elegir } = diapositivas[actual].dataset;
+    if (elegir) document.querySelector(`#maquinas [data-opcion="${elegir}"]`).click();
+  });
+
   const subrayar = () => {
     const activa = pestanas[Number(portada.dataset.destino ?? actual)];
     raya.style.width = `${activa.offsetWidth}px`;
@@ -58,7 +71,7 @@ if (typeof document !== 'undefined') {
       }
       palabra.style.fontSize = `calc(${tamano} * var(--u))`;
       palabra.style.letterSpacing = `${espacio}em`;
-      palabra.style.top = `calc(${300 + 0.349 * tamano - 0.85 * tamano} * var(--u))`;
+      palabra.style.top = `calc(${322 + 0.349 * tamano - 0.85 * tamano} * var(--u))`;
     });
     subrayar();
   };
@@ -85,7 +98,7 @@ if (typeof document !== 'undefined') {
       delete portada.dataset.enTransicion;
       ocupada = false;
     };
-    if (quieto) { listo(); return; }
+    if (quieto) { vestir(entrante); listo(); return; }
     ocupada = true;
     portada.dataset.enTransicion = 'si';
     saliente.classList.add('saliendo');
@@ -95,6 +108,8 @@ if (typeof document !== 'undefined') {
       const t = (ahora - inicio) / 970;
       const ancho = saliente.querySelector('.marco').offsetWidth;
       const c = cobertura(Math.min(t, 1));
+      // La interfaz cambia de color cuando la cortina va por la mitad.
+      if (c >= 0.5) vestir(entrante);
       saliente.style.clipPath = direccion > 0 ? `inset(0 ${c * 100}% 0 0)` : `inset(0 0 0 ${c * 100}%)`;
       saliente.querySelectorAll('.capa').forEach((capa) => { capa.style.transform = `translateX(${-direccion * c * 0.14 * ancho}px)`; });
       const k = Math.min(Math.max((t - 0.5) / 0.42, 0), 1);
@@ -160,7 +175,7 @@ if (typeof document !== 'undefined') {
     primera.querySelectorAll('.capa').forEach((capa) => {
       capa.animate([{ transform: `translateX(${PROFUNDIDAD[capa.dataset.capa] * ancho}px)` }, { transform: 'none' }], { duration: 900, easing: curva });
     });
-    ['.pestanas', 'h1', '.anterior', '.cotizar', '.posterior'].forEach((s, i) => {
+    ['.pestanas', 'h1', '.anterior', '.bajada', '.cotizar', '.posterior'].forEach((s, i) => {
       portada.querySelector(s).animate([{ opacity: 0, translate: '0 14px' }, { opacity: 1, translate: '0 0' }], { duration: 1000, delay: 330 + i * 80, easing: curva, fill: 'backwards' });
     });
   });

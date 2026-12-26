@@ -13,10 +13,10 @@ test('la cortina sigue la curva medida', () => {
   for (let t = 0.01; t <= 1; t += 0.01) assert.ok(cobertura(t) >= cobertura(t - 0.01));
 });
 
-test('cuatro bebidas; pestañas, flechas y teclado cambian y dan la vuelta', async () => {
+test('máquinas y servicios; pestañas, flechas y teclado cambian y dan la vuelta', async () => {
   const { page, cerrar } = await abrir('index.html', { viewport: { width: 1440, height: 900 } });
   try {
-    assert.deepStrictEqual(await page.locator('.pestanas button').allInnerTexts(), ['Espresso', 'Capuchino', 'Latte', 'Chocolate']);
+    assert.deepStrictEqual(await page.locator('.pestanas button').allInnerTexts(), ['Vitro S1', 'Zensia', 'Insumos', 'Servicio']);
     assert.strictEqual(await page.locator('h1').innerText(), 'El café de su oficina también habla de su empresa');
     assert.strictEqual(await actual(page), '0');
     for (const [accion, esperado] of [[() => page.click('.anterior'), '3'], [() => page.click('.posterior'), '0'], [() => page.keyboard.press('ArrowRight'), '1'], [() => page.click('.pestanas button:nth-of-type(3)'), '2']]) {
@@ -91,4 +91,28 @@ test('cabe en computador y celular, y la página sigue hacia abajo', async () =>
       assert.ok(d.maquina > 0 && d.sigue);
     } finally { await cerrar(); }
   }
+});
+
+test('alterna las dos máquinas, solo colores de la marca y solo granos de café', async () => {
+  const { page, cerrar } = await abrir('index.html');
+  try {
+    const d = await page.locator('.diapositiva').evaluateAll((todas) => todas.map((e) => ({
+      maquina: e.querySelector('.maquina').getAttribute('src').split('/').pop(),
+      fondo: getComputedStyle(e).backgroundColor,
+      piezas: [...new Set([...e.querySelectorAll('.pieza img')].map((i) => i.getAttribute('src').split('/').pop().replace(/-\d\.svg$/, '')))],
+    })));
+    assert.deepStrictEqual(d.map((x) => x.maquina), ['vitro-s1.webp', 'zensia.webp', 'vitro-s1.webp', 'zensia.webp']);
+    assert.deepStrictEqual(d.map((x) => x.fondo), ['rgb(10, 26, 92)', 'rgb(255, 255, 255)', 'rgb(82, 82, 82)', 'rgb(192, 192, 192)']);
+    assert.deepStrictEqual(d.map((x) => x.piezas), [['grano'], ['grano'], ['grano'], ['grano']]);
+  } finally { await cerrar(); }
+});
+
+test('el texto bajo cada diapositiva lleva a su sección y elige la máquina', async () => {
+  const { page, cerrar } = await abrir('index.html', { reducedMotion: 'reduce' });
+  try {
+    await page.click('.pestanas button:nth-of-type(2)');
+    assert.strictEqual(await page.locator('.bajada').getAttribute('href'), '#maquinas');
+    await page.click('.bajada');
+    await page.locator('#maquinas [data-panel="zensia"]').waitFor({ state: 'visible', timeout: 2000 });
+  } finally { await cerrar(); }
 });

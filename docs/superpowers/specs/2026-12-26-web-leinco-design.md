@@ -68,3 +68,5 @@ El usuario pidió adaptar a la máquina de café un encargo detallado de portada
 - Cuatro bebidas (Espresso, Capuchino, Latte, Chocolate), cada una con color plano, palabra gigante, la Vitro S1 recortada en el centro e ingredientes flotando.
 - Cortina de 970 ms con la curva medida del encargo, paralaje por capas, avance cada 2,6 s con pausa de 6 s tras una acción, teclado y deslizamiento.
 - Cambios al adaptarlo: se conserva la cabecera del sitio; las pestañas van dentro de la portada; hay botón de pausa; la frase principal se mantiene; los ingredientes son ilustraciones propias.
+
+**Ajuste posterior:** la portada no muestra bebidas sino máquinas y lo que ofrece la empresa: Vitro S1, Zensia, Insumos y Servicio. Solo colores de la marca (azul, blanco, gris, plata) y solo granos de café flotando.
