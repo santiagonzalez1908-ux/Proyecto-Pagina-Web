@@ -30,6 +30,6 @@ test('a 360 px no hay desplazamiento y el menú muestra cinco enlaces', async ()
     await page.click('.menu-boton');
     const enlaces = page.locator('.cabecera nav a');
     assert.strictEqual(await enlaces.count(), 5);
-    for (let i = 0; i < 7; i++) assert.ok(await enlaces.nth(i).isVisible());
+    for (let i = 0; i < 5; i++) assert.ok(await enlaces.nth(i).isVisible());
   } finally { await cerrar(); }
 });
