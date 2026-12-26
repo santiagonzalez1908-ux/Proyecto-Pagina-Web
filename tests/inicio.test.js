@@ -13,13 +13,13 @@ test('la cortina sigue la curva medida', () => {
   for (let t = 0.01; t <= 1; t += 0.01) assert.ok(cobertura(t) >= cobertura(t - 0.01));
 });
 
-test('máquinas y servicios; pestañas, flechas y teclado cambian y dan la vuelta', async () => {
+test('máquinas, productos y bebidas; pestañas, flechas y teclado cambian y dan la vuelta', async () => {
   const { page, cerrar } = await abrir('index.html', { viewport: { width: 1440, height: 900 } });
   try {
-    assert.deepStrictEqual(await page.locator('.pestanas button').allInnerTexts(), ['Vitro S1', 'Zensia', 'Insumos', 'Servicio']);
+    assert.deepStrictEqual(await page.locator('.pestanas button').allInnerTexts(), ['Máquinas', 'Productos', 'Bebidas']);
     assert.strictEqual(await page.locator('h1').innerText(), 'El café de su oficina también habla de su empresa');
     assert.strictEqual(await actual(page), '0');
-    for (const [accion, esperado] of [[() => page.click('.anterior'), '3'], [() => page.click('.posterior'), '0'], [() => page.keyboard.press('ArrowRight'), '1'], [() => page.click('.pestanas button:nth-of-type(3)'), '2']]) {
+    for (const [accion, esperado] of [[() => page.click('.anterior'), '2'], [() => page.click('.posterior'), '0'], [() => page.keyboard.press('ArrowRight'), '1'], [() => page.click('.pestanas button:nth-of-type(3)'), '2']]) {
       await accion();
       await quieta(page);
       assert.strictEqual(await actual(page), esperado);
@@ -93,26 +93,34 @@ test('cabe en computador y celular, y la página sigue hacia abajo', async () =>
   }
 });
 
-test('alterna las dos máquinas, solo colores de la marca y solo granos de café', async () => {
+test('juntas las dos máquinas, luego los productos, luego las tazas; colores de la marca', async () => {
   const { page, cerrar } = await abrir('index.html');
   try {
     const d = await page.locator('.diapositiva').evaluateAll((todas) => todas.map((e) => ({
-      maquina: e.querySelector('.maquina').getAttribute('src').split('/').pop(),
       fondo: getComputedStyle(e).backgroundColor,
-      piezas: [...new Set([...e.querySelectorAll('.pieza img')].map((i) => i.getAttribute('src').split('/').pop().replace(/-\d\.svg$/, '')))],
+      centro: [...e.querySelectorAll('[data-capa="botella"] img, [data-capa="fruta"] img.taza-volando')].map((i) => i.getAttribute('src').split('/').pop().split('.')[0]),
     })));
-    assert.deepStrictEqual(d.map((x) => x.maquina), ['vitro-s1.webp', 'zensia.webp', 'vitro-s1.webp', 'zensia.webp']);
-    assert.deepStrictEqual(d.map((x) => x.fondo), ['rgb(10, 26, 92)', 'rgb(255, 255, 255)', 'rgb(82, 82, 82)', 'rgb(192, 192, 192)']);
-    assert.deepStrictEqual(d.map((x) => x.piezas), [['grano'], ['grano'], ['grano'], ['grano']]);
+    assert.deepStrictEqual(d.map((x) => x.fondo), ['rgb(10, 26, 92)', 'rgb(255, 255, 255)', 'rgb(82, 82, 82)']);
+    assert.deepStrictEqual(d.map((x) => x.centro), [['vitro-s1', 'zensia'], ['cafe-quindio', 'juan-valdez'], ['chocolate', 'espresso', 'capuchino', 'americano', 'latte']]);
   } finally { await cerrar(); }
 });
 
-test('el texto bajo cada diapositiva lleva a su sección y elige la máquina', async () => {
+test('en celular se ven las cinco tazas completas', async () => {
+  const { page, cerrar } = await abrir('index.html', { viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
+  try {
+    await page.click('.pestanas button:nth-of-type(3)');
+    const cajas = await page.locator('.diapositiva.activa .taza-volando').evaluateAll((t) => t.map((e) => e.getBoundingClientRect()).map((c) => [c.left, c.right, c.width]));
+    assert.strictEqual(cajas.length, 5);
+    for (const [izq, der, ancho] of cajas) assert.ok(izq >= 0 && der <= 390 && ancho > 40, `${izq} ${der} ${ancho}`);
+  } finally { await cerrar(); }
+});
+
+test('el texto bajo cada diapositiva lleva a su sección', async () => {
   const { page, cerrar } = await abrir('index.html', { reducedMotion: 'reduce' });
   try {
-    await page.click('.pestanas button:nth-of-type(2)');
-    assert.strictEqual(await page.locator('.bajada').getAttribute('href'), '#maquinas');
-    await page.click('.bajada');
-    await page.locator('#maquinas [data-panel="zensia"]').waitFor({ state: 'visible', timeout: 2000 });
+    for (const [n, destino] of [[1, '#maquinas'], [2, '#proveedores'], [3, '#bebidas']]) {
+      await page.click(`.pestanas button:nth-of-type(${n})`);
+      assert.strictEqual(await page.locator('.bajada').getAttribute('href'), destino);
+    }
   } finally { await cerrar(); }
 });

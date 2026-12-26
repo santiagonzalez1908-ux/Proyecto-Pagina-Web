@@ -49,7 +49,9 @@ button, summary, .boton, .boton-whatsapp { -webkit-tap-highlight-color: transpar
 .maquina { position: absolute; height: auto; }
 .pieza { position: absolute; display: block; }
 .pieza img { width: 100%; transform: rotate(var(--giro)); animation: flotar 4s ease-in-out infinite alternate; -webkit-user-drag: none; }
-.maquina { -webkit-user-drag: none; }
+.maquina, .producto { -webkit-user-drag: none; height: auto; }
+.copa { left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); width: calc(var(--w) * var(--u)); }
+.movil .copa { left: calc(var(--mx) * var(--u)); top: calc(var(--my) * var(--u)); width: calc(var(--mw) * var(--u)); }
 [data-capa="esquina"] { filter: blur(calc(9 * var(--u))); }
 @keyframes flotar { from { transform: translateY(calc(-7 * var(--u))) rotate(calc(var(--giro) - 3deg)); } to { transform: translateY(calc(7 * var(--u))) rotate(calc(var(--giro) + 3deg)); } }
 .portada[data-tono="claro"] { color: var(--azul); }
@@ -106,6 +108,7 @@ details::details-content { height: 0; overflow: clip; opacity: 0; transition: he
 details[open]::details-content { height: auto; opacity: 1; }
 .pendiente { display: inline-block; font-size: .85rem; border: 1px dashed var(--plata); border-radius: 6px; padding: .15rem .6rem; }
 .marcas { display: flex; flex-wrap: wrap; gap: 1rem; list-style: none; }
+.marcas img { height: 180px; width: auto; margin: 0 auto .75rem; }
 .marcas li { flex: 1 1 200px; text-align: center; border: 1px solid #e6e6ea; border-radius: 14px; padding: 1.5rem; font-family: var(--titulo); font-size: 1.3rem; color: var(--azul); background: var(--blanco); }
 
 @media (max-width: 1080px) {

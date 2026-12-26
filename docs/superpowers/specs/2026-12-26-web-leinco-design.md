@@ -70,3 +70,5 @@ El usuario pidió adaptar a la máquina de café un encargo detallado de portada
 - Cambios al adaptarlo: se conserva la cabecera del sitio; las pestañas van dentro de la portada; hay botón de pausa; la frase principal se mantiene; los ingredientes son ilustraciones propias.
 
 **Ajuste posterior:** la portada no muestra bebidas sino máquinas y lo que ofrece la empresa: Vitro S1, Zensia, Insumos y Servicio. Solo colores de la marca (azul, blanco, gris, plata) y solo granos de café flotando.
+
+**Portada vigente:** tres diapositivas. 1) Máquinas: Vitro S1 y Zensia juntas. 2) Productos: empaques (Café Quindío y Juan Valdez; faltan más). 3) Bebidas: tazas volando (chocolate, espresso, capuchino, americano, latte). Se retiró la diapositiva de servicio.

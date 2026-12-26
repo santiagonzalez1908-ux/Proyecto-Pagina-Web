@@ -37,11 +37,6 @@ if (typeof document !== 'undefined') {
     bajada.firstChild.textContent = `${texto} `;
     bajada.href = `#${seccion}`;
   };
-  bajada.addEventListener('click', () => {
-    const { elegir } = diapositivas[actual].dataset;
-    if (elegir) document.querySelector(`#maquinas [data-opcion="${elegir}"]`).click();
-  });
-
   const subrayar = () => {
     const activa = pestanas[Number(portada.dataset.destino ?? actual)];
     raya.style.width = `${activa.offsetWidth}px`;
