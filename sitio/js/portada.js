@@ -16,7 +16,6 @@ if (typeof module !== 'undefined') module.exports = { cobertura };
 if (typeof document !== 'undefined') {
   const portada = document.querySelector('.portada');
   const diapositivas = [...portada.querySelectorAll('.diapositiva')];
-  const pestanas = [...portada.querySelectorAll('.pestanas button')];
   const pausa = portada.querySelector('.pausa');
   const flotante = document.querySelector('.flotante');
   const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -72,7 +71,6 @@ if (typeof document !== 'undefined') {
     const saliente = diapositivas[actual];
     const entrante = diapositivas[destino];
     portada.dataset.destino = destino;
-    pestanas.forEach((p, i) => (i === destino ? p.setAttribute('aria-current', 'true') : p.removeAttribute('aria-current')));
     const listo = () => {
       terminar(saliente, entrante);
       actual = destino;
@@ -108,7 +106,6 @@ if (typeof document !== 'undefined') {
   const mover = (direccion) => ir((actual + direccion + total) % total, direccion);
   const tocar = () => { ultimaAccion = performance.now(); };
 
-  pestanas.forEach((p, i) => p.addEventListener('click', () => { tocar(); ir(i, i > actual ? 1 : -1); }));
   portada.querySelector('.anterior').addEventListener('click', () => { tocar(); mover(-1); });
   portada.querySelector('.posterior').addEventListener('click', () => { tocar(); mover(1); });
   addEventListener('keydown', (e) => {
@@ -157,7 +154,7 @@ if (typeof document !== 'undefined') {
     primera.querySelectorAll('.capa').forEach((capa) => {
       capa.animate([{ transform: `translateX(${PROFUNDIDAD[capa.dataset.capa] * ancho}px)` }, { transform: 'none' }], { duration: 900, easing: curva });
     });
-    ['.pestanas', 'h1', '.anterior', '.bajada', '.posterior'].forEach((s, i) => {
+    ['h1', '.anterior', '.bajada', '.posterior'].forEach((s, i) => {
       portada.querySelector(s).animate([{ opacity: 0, translate: '0 14px' }, { opacity: 1, translate: '0 0' }], { duration: 1000, delay: 330 + i * 80, easing: curva, fill: 'backwards' });
     });
   });

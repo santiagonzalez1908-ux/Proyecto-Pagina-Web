@@ -59,17 +59,14 @@ button, .boton, .boton-whatsapp { -webkit-tap-highlight-color: transparent; touc
 .portada[data-tono="claro"] :is(button, h1, .bajada) { color: var(--azul); text-shadow: none; }
 [data-tono="claro"] .palabra { color: var(--azul); }
 .portada button { background: none; border: 0; font: inherit; cursor: pointer; }
-.pestanas { position: absolute; z-index: 10; left: 50%; top: calc(22 * var(--n)); transform: translateX(-50%); display: flex; gap: calc(88 * var(--n)); font-weight: 500; font-size: calc(21 * var(--n)); white-space: nowrap; }
-.portada .pestanas button { position: static; padding-block: calc(6 * var(--n)); }
-.portada h1 { left: 50%; transform: translateX(-50%); top: calc(74 * var(--n)); width: max-content; max-width: calc(100% - 2rem); text-align: center; font-family: Poppins, system-ui, sans-serif; font-weight: 500; font-size: clamp(.95rem, 2.2vw, 1.5rem); }
+.portada h1 { left: 50%; transform: translateX(-50%); top: calc(36 * var(--n)); width: max-content; max-width: calc(100% - 2rem); text-align: center; font-family: Poppins, system-ui, sans-serif; font-weight: 500; font-size: clamp(.95rem, 2.2vw, 1.5rem); }
 .portada .bajada { left: 50%; transform: translateX(-50%); bottom: calc(40 * var(--n)); width: max-content; max-width: calc(100% - 2rem); text-align: center; text-decoration: none; font-size: clamp(.85rem, 1.6vw, 1.1rem); }
 .portada .flecha { bottom: calc(30 * var(--n)); width: max(44px, calc(52 * var(--n))); aspect-ratio: 1; display: grid; place-items: center; }
 .flecha svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 1px 3px rgb(40 25 15 / .4)); }
 .portada .anterior { left: calc(36 * var(--n)); }
 .portada .posterior { right: calc(36 * var(--n)); }
 .portada .pausa { right: calc(100 * var(--n)); bottom: calc(30 * var(--n)); width: max(44px, calc(52 * var(--n))); aspect-ratio: 1; font-size: 13px; }
-.movil .pestanas { top: 16px; gap: 22px; font-size: 15px; }
-.portada.movil h1 { top: 64px; }
+.portada.movil h1 { top: 28px; }
 .portada.movil .bajada { bottom: 20px; max-width: calc(100% - 7rem); }
 .portada.movil .flecha { bottom: 12px; width: 48px; }
 .portada.movil .anterior { left: 8px; }

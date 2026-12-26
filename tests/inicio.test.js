@@ -13,13 +13,13 @@ test('la cortina sigue la curva medida', () => {
   for (let t = 0.01; t <= 1; t += 0.01) assert.ok(cobertura(t) >= cobertura(t - 0.01));
 });
 
-test('máquinas, productos y bebidas; pestañas, flechas y teclado cambian y dan la vuelta', async () => {
+test('flechas y teclado cambian de diapositiva y dan la vuelta', async () => {
   const { page, cerrar } = await abrir('index.html', { viewport: { width: 1440, height: 900 } });
   try {
-    assert.deepStrictEqual(await page.locator('.pestanas button').allInnerTexts(), ['Máquinas', 'Productos', 'Bebidas']);
+    assert.deepStrictEqual(await page.locator('.diapositiva .palabra').allTextContents(), ['Máquinas', 'Productos', 'Bebidas']);
     assert.strictEqual(await page.locator('h1').innerText(), 'El café de su oficina también habla de su empresa');
     assert.strictEqual(await actual(page), '0');
-    for (const [accion, esperado] of [[() => page.click('.anterior'), '2'], [() => page.click('.posterior'), '0'], [() => page.keyboard.press('ArrowRight'), '1'], [() => page.click('.pestanas button:nth-of-type(3)'), '2']]) {
+    for (const [accion, esperado] of [[() => page.click('.anterior'), '2'], [() => page.click('.posterior'), '0'], [() => page.keyboard.press('ArrowRight'), '1'], [() => page.keyboard.press('ArrowLeft'), '0']]) {
       await accion();
       await quieta(page);
       assert.strictEqual(await actual(page), esperado);
@@ -77,7 +77,7 @@ test('cabe en computador y celular, y la página sigue hacia abajo', async () =>
         return {
           ancho: document.documentElement.scrollWidth,
           palabra: [palabra.left, palabra.right],
-          fuera: ['.pestanas', '.anterior', '.posterior', '.pausa'].filter((s) => { const c = caja(s); return c.left < -1 || c.right > innerWidth + 1 || c.top < hero.top - 1 || c.bottom > hero.bottom + 1; }),
+          fuera: ['h1', '.bajada', '.anterior', '.posterior', '.pausa'].filter((s) => { const c = caja(s); return c.left < -1 || c.right > innerWidth + 1 || c.top < hero.top - 1 || c.bottom > hero.bottom + 1; }),
           maquina: document.querySelector('.maquina').naturalWidth,
           sigue: document.documentElement.scrollHeight > innerHeight * 2,
         };
@@ -105,7 +105,7 @@ test('juntas las dos máquinas, luego los productos, luego las tazas; colores de
 test('en celular se ven las dos tazas completas', async () => {
   const { page, cerrar } = await abrir('index.html', { viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
   try {
-    await page.click('.pestanas button:nth-of-type(3)');
+    await page.click('.anterior'); // la de bebidas
     const cajas = await page.locator('.diapositiva.activa .taza-volando').evaluateAll((t) => t.map((e) => e.getBoundingClientRect()).map((c) => [c.left, c.right, c.width]));
     assert.strictEqual(cajas.length, 2);
     for (const [izq, der, ancho] of cajas) assert.ok(izq >= 0 && der <= 390 && ancho > 40, `${izq} ${der} ${ancho}`);
@@ -116,7 +116,7 @@ test('el texto bajo cada diapositiva lleva a su sección', async () => {
   const { page, cerrar } = await abrir('index.html', { reducedMotion: 'reduce' });
   try {
     for (const [n, destino] of [[1, '#planes'], [2, '#proveedores'], [3, '#bebidas']]) {
-      await page.click(`.pestanas button:nth-of-type(${n})`);
+      if (n !== 1) await page.click('.posterior');
       assert.strictEqual(await page.locator('.bajada').getAttribute('href'), destino);
     }
   } finally { await cerrar(); }
@@ -137,10 +137,10 @@ test('ningún granito de café tapa los textos de la portada', async () => {
     try {
       await page.evaluate(() => document.fonts.ready);
       for (let n = 1; n <= 3; n++) {
-        await page.click(`.pestanas button:nth-of-type(${n})`);
+        if (n !== 1) await page.click('.posterior');
         const choques = await page.evaluate(() => {
           const caja = (e) => e.getBoundingClientRect();
-          const textos = [...document.querySelectorAll('.pestanas button, .portada h1, .portada .bajada')];
+          const textos = [...document.querySelectorAll('.portada h1, .portada .bajada')];
           const granos = [...document.querySelectorAll('.diapositiva.activa .pieza img')].filter((i) => /grano/.test(i.getAttribute('src')));
           const M = 10; // margen para el vaivén de la flotación
           return granos.flatMap((g) => textos.filter((t) => {
@@ -157,14 +157,12 @@ test('ningún granito de café tapa los textos de la portada', async () => {
   }
 });
 
-test('las pestañas van sin raya y la portada sin «Cotizar»', async () => {
+test('la portada va sin pestañas de palabras y sin «Cotizar»', async () => {
   const { page, cerrar } = await abrir('index.html', { reducedMotion: 'reduce' });
   try {
-    assert.strictEqual(await page.locator('.portada .raya, .portada .cotizar').count(), 0);
+    assert.strictEqual(await page.locator('.portada .pestanas, .portada .raya, .portada .cotizar').count(), 0);
+    assert.strictEqual(await page.locator('.portada button').count(), 3); // anterior, siguiente y pausa
     assert.ok(!(await page.locator('.portada').innerText()).includes('COTIZAR'));
-    const lineas = await page.locator('.pestanas button').evaluateAll((b) => b.map((e) => [getComputedStyle(e).textDecorationLine, getComputedStyle(e).borderBottomStyle]));
-    for (const l of lineas) assert.deepStrictEqual(l, ['none', 'none']);
-    await page.click('.pestanas button:nth-of-type(2)');
     assert.deepStrictEqual(page.errores, []);
   } finally { await cerrar(); }
 });
