@@ -6,7 +6,15 @@ function enlaceWhatsApp(numero, mensaje) {
 if (typeof module !== 'undefined') module.exports = { enlaceWhatsApp };
 
 if (typeof document !== 'undefined') {
-  const enlace = enlaceWhatsApp(window.LEINCO.whatsapp, window.LEINCO.mensaje);
+  // El menú se conecta primero: no depende de config.js.
+  document.documentElement.classList.add('js');
+  const menu = document.querySelector('.menu-boton');
+  menu.addEventListener('click', () => {
+    const abierto = document.querySelector('.cabecera').classList.toggle('abierta');
+    menu.setAttribute('aria-expanded', abierto);
+  });
+
+  const enlace = enlaceWhatsApp(window.LEINCO?.whatsapp, window.LEINCO?.mensaje);
   document.querySelectorAll('.boton-whatsapp').forEach((boton) => {
     if (enlace) {
       boton.href = enlace;
@@ -23,9 +31,4 @@ if (typeof document !== 'undefined') {
     });
   });
 
-  const menu = document.querySelector('.menu-boton');
-  menu.addEventListener('click', () => {
-    const abierto = document.querySelector('.cabecera').classList.toggle('abierta');
-    menu.setAttribute('aria-expanded', abierto);
-  });
 }

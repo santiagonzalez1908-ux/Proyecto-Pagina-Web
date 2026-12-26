@@ -38,8 +38,8 @@ h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); margin-bottom: 1rem; }
 .velo p { max-width: 46ch; margin-block: 1rem 1.5rem; }
 .velo .boton { background: var(--blanco); color: var(--azul); }
 .flecha { position: absolute; bottom: 1rem; width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgb(255 255 255 / .6); background: rgb(0 0 0 / .25); color: var(--blanco); font-size: 1.3rem; cursor: pointer; }
-.anterior { left: 1rem; } .posterior { left: 4.5rem; }
-.puntos { position: absolute; left: 8.5rem; bottom: 1.9rem; display: flex; gap: .5rem; }
+.anterior { left: 1rem; } .posterior { left: 4.5rem; } .pausa { left: 8rem; font-size: .9rem; }
+.puntos { position: absolute; left: 12rem; bottom: 1.9rem; display: flex; gap: .5rem; }
 .puntos button { width: 11px; height: 11px; border-radius: 50%; border: 0; background: rgb(255 255 255 / .45); cursor: pointer; }
 .puntos button[aria-current="true"] { background: var(--blanco); }
 
@@ -71,9 +71,10 @@ details[open] > :not(summary) { animation: entrar .35s ease; margin-top: .75rem;
 .marcas li { flex: 1 1 200px; text-align: center; border: 1px solid #e6e6ea; border-radius: 14px; padding: 1.5rem; font-family: var(--titulo); font-size: 1.3rem; color: var(--azul); background: var(--blanco); }
 
 @media (max-width: 860px) {
-  .menu-boton { display: block; }
-  .cabecera nav { display: none; width: 100%; flex-direction: column; gap: .2rem; }
-  .cabecera.abierta nav { display: flex; }
+  .cabecera nav { width: 100%; flex-wrap: wrap; gap: .2rem 1rem; }
+  .js .menu-boton { display: block; }
+  .js .cabecera nav { display: none; flex-direction: column; }
+  .js .cabecera.abierta nav { display: flex; }
   .cabecera .contenedor > .boton-whatsapp { display: none; }
   .marca img { height: 54px; }
 }
