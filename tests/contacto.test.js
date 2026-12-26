@@ -12,13 +12,25 @@ test('la sección de pagos muestra la foto del datáfono y los medios de pago', 
 });
 
 test('sin datos configurados, contacto dice «Pendiente» y no inventa números', async () => {
-  const { page, cerrar } = await abrir('index.html', { reducedMotion: 'reduce' });
+  const { page, cerrar } = await abrir('index.html', { reducedMotion: 'reduce', config: { whatsapp: '' } });
   try {
-    assert.deepStrictEqual(await page.locator('#contacto [data-dato]').allInnerTexts(), ['Pendiente', 'Pendiente', 'Pendiente', 'Pendiente']);
+    assert.deepStrictEqual(await page.locator('#contacto [data-dato]').allInnerTexts(), ['Pendiente', 'Pendiente', 'Pendiente']);
     await page.fill('#contacto [name="nombre"]', 'Ana');
     await page.fill('#contacto [name="empresa"]', 'Acme');
     await page.click('#contacto button[type="submit"]');
     assert.strictEqual(await page.locator('.aviso').innerText(), 'Número pendiente');
+  } finally { await cerrar(); }
+});
+
+test('contacto muestra los datos de Leinco como enlaces, sin horario', async () => {
+  const { page, cerrar } = await abrir('index.html', { reducedMotion: 'reduce' });
+  try {
+    assert.deepStrictEqual(await page.locator('#contacto [data-dato]').allInnerTexts(), ['+57 316 257 5507', '+57 316 257 5507', 'santiagonzalez1908@gmail.com']);
+    const enlaces = await page.locator('#contacto [data-dato] a').evaluateAll((a) => a.map((e) => e.getAttribute('href')));
+    assert.ok(enlaces[0].startsWith('https://wa.me/573162575507?text='), enlaces[0]);
+    assert.deepStrictEqual(enlaces.slice(1), ['tel:+573162575507', 'mailto:santiagonzalez1908@gmail.com']);
+    assert.ok((await page.locator('.flotante').getAttribute('href')).startsWith('https://wa.me/573162575507'));
+    assert.ok(!(await page.locator('#contacto').innerText()).includes('Horario'));
   } finally { await cerrar(); }
 });
 

@@ -13,7 +13,7 @@ test('enlaceWhatsApp usa solo dígitos', () => {
 });
 
 test('sin número, el botón avisa que está pendiente', async () => {
-  const { page, cerrar } = await abrir('index.html');
+  const { page, cerrar } = await abrir('index.html', { config: { whatsapp: '' } });
   try {
     await page.locator('.boton-whatsapp').first().click();
     assert.ok(await page.getByText('Número pendiente').isVisible());
