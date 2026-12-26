@@ -123,3 +123,31 @@ details[open]::details-content { height: auto; opacity: 1; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* Frase principal */
+.frase { padding-block: clamp(3rem, 8vw, 6.5rem); background: var(--blanco); }
+.frase-rejilla { display: grid; gap: 2.5rem; align-items: center; }
+.frase h2, .planes h2, .plan h3 { font-family: Poppins, system-ui, sans-serif; font-weight: 700; }
+.frase h2 { font-size: clamp(2.3rem, 4.6vw, 4rem); line-height: 1.12; letter-spacing: -.02em; margin-block: 1rem 1.25rem; text-wrap: balance; }
+.frase h2 span { display: block; }
+.antetitulo { font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--gris); }
+.entrada { font-size: 1.1rem; color: var(--gris); max-width: 34rem; margin-bottom: 1.75rem; }
+.frase img { width: 100%; height: auto; border-radius: 20px; box-shadow: 0 24px 60px -30px rgb(10 26 92 / .55); }
+@media (min-width: 900px) {
+  .frase .contenedor { width: min(1360px, 100% - 3rem); max-width: none; }
+  .frase-rejilla { grid-template-columns: 1fr 1.05fr; gap: 3.5rem; }
+  .frase h2 { font-size: clamp(3.5rem, 4.6vw, 4.2rem); }
+}
+
+/* Planes */
+.planes h2 { font-size: clamp(1.8rem, 3.6vw, 2.8rem); max-width: 20ch; text-wrap: balance; margin-bottom: .75rem; }
+.tarjetas { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); align-items: stretch; margin-top: 2rem; }
+.plan { position: relative; display: flex; flex-direction: column; gap: .75rem; padding: 2rem; border-radius: 18px; background: var(--blanco); border: 1px solid #e6e6ea; }
+.plan h3 { font-size: 1.5rem; }
+.plan ul { list-style: none; padding: 0; display: grid; gap: .6rem; margin-block: .5rem 1.5rem; }
+.plan li::before { content: "✓"; margin-right: .6rem; font-weight: 700; }
+.plan .boton-whatsapp { margin-top: auto; text-align: center; background: var(--azul); }
+.plan.destacado { background: var(--azul); border-color: var(--azul); color: var(--blanco); }
+.plan.destacado h3 { color: var(--blanco); }
+.plan.destacado .boton-whatsapp { background: var(--blanco); color: var(--azul); }
+.insignia { position: absolute; top: -.8rem; right: 1.25rem; background: var(--plata); color: var(--azul); border-radius: 999px; padding: .2rem .8rem; font-size: .75rem; font-weight: 700; text-transform: uppercase; }

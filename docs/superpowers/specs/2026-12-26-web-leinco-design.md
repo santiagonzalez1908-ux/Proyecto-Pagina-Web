@@ -74,3 +74,5 @@ El usuario pidió adaptar a la máquina de café un encargo detallado de portada
 **Portada vigente:** tres diapositivas. 1) Máquinas: Vitro S1 y Zensia juntas. 2) Productos: empaques (Café Quindío y Juan Valdez; faltan más). 3) Bebidas: tazas volando (chocolate, espresso, capuchino, americano, latte). Se retiró la diapositiva de servicio.
 
 **Ajuste:** los títulos gigantes se redujeron (máx. ~820 px de diseño). La diapositiva de bebidas usa las tazas con salpicaduras que entregó el usuario (material/portada/tazas-salpicando.webp), separadas en piezas que flotan.
+
+**Aprobada la portada.** Debajo se añadieron, a pedido del usuario: la frase principal («Dale a tu equipo y tus clientes el café que se merecen, sin disparar tu presupuesto.») con foto de oficina, y la sección de planes (Alquiler, Edificios, Corporativo). Por confirmar: si los planes reemplazan a «Modalidades».

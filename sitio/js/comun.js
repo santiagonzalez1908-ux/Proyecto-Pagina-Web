@@ -43,8 +43,9 @@ if (typeof document !== 'undefined') {
     });
   }
 
-  const enlace = enlaceWhatsApp(window.LEINCO?.whatsapp, window.LEINCO?.mensaje);
   document.querySelectorAll('.boton-whatsapp').forEach((boton) => {
+    // Un botón puede llevar su propio mensaje (data-mensaje).
+    const enlace = enlaceWhatsApp(window.LEINCO?.whatsapp, boton.dataset.mensaje || window.LEINCO?.mensaje);
     if (enlace) {
       boton.href = enlace;
       boton.target = '_blank';
