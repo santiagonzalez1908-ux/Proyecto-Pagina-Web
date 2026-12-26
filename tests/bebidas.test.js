@@ -17,6 +17,8 @@ test('proveedores incluye las marcas que pidió Leinco', async () => {
   const { page, cerrar } = await abrir('index.html', { reducedMotion: 'reduce' });
   try {
     assert.deepStrictEqual(await page.locator('#proveedores .marcas h3').allInnerTexts(),
-      ['Café Quindío', 'Juan Valdez', 'Soca', 'Nescafé', 'Colcafé Cappuccino', 'Corona', 'Base láctea BEC', 'Aromáticas Hindú']);
+      ['Café Quindío', 'Juan Valdez', 'Soca', 'Colcafé Cappuccino', 'Corona', 'Aromáticas Hindú']);
+    assert.strictEqual(await page.locator('#proveedores .marcas .fotos').count(), 6);
+    assert.ok(!(await page.locator('#proveedores').innerText()).includes('pendiente'));
   } finally { await cerrar(); }
 });

@@ -188,11 +188,10 @@ details[open]::details-content { height: auto; opacity: 1; }
 }
 
 /* Proveedores */
-.marcas { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 1rem; list-style: none; padding: 0; }
+.marcas { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 1rem; list-style: none; padding: 0; }
 .marcas li { display: flex; flex-direction: column; justify-content: center; gap: .75rem; min-height: 120px; text-align: center; border: 1px solid #e6e6ea; border-radius: 14px; padding: 1.25rem; background: var(--blanco); }
 .marcas .fotos { display: flex; justify-content: center; gap: .5rem; height: 180px; }
 .marcas .fotos img { height: 100%; width: auto; min-width: 0; object-fit: contain; }
 .marcas h3 { font-family: Poppins, system-ui, sans-serif; font-weight: 600; font-size: 1.15rem; }
 .marcas p { color: var(--gris); font-size: .9rem; }
 .seccion h2 { font-family: Poppins, system-ui, sans-serif; font-weight: 700; }
-#proveedores .pendiente { display: inline-block; margin-top: 1rem; }
